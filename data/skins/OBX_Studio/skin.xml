@@ -74,8 +74,8 @@
   <part id="program_7" x="1352.0" y="386.0" w="34.0" h="26.0" />
   <part id="program_8" x="1396.0" y="386.0" w="34.0" h="26.0" />
   <part id="write" x="1478.0" y="386.0" w="34.0" h="26.0" />
-  <part id="bend_lever" x="70.0" y="512.0" w="34.0" h="68.0" />
-  <part id="mod_lever" x="136.0" y="512.0" w="34.0" h="68.0" />
+  <part id="bend_lever" x="78" y="500.5" w="26" h="50" />
+  <part id="mod_lever" x="144" y="500.5" w="26" h="50" />
   <part id="bend_osc2" x="224.0" y="501" w="50.0" h="22.0" />
   <part id="bend_range" x="294.0" y="501" w="50.0" h="22.0" />
   <part id="transpose" x="380.0" y="501" w="88.0" h="22.0" />
