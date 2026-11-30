@@ -1,0 +1,25 @@
+Polaris @VERSION@ - how to install
+==================================
+
+This folder holds two things: Plugin (the instrument) and Polaris (its presets).
+
+1. The plugin
+   Windows: copy Plugin\Polaris.vst3 to C:\Program Files\Common Files\VST3
+            (Polaris.exe is the standalone program: run it from anywhere)
+   macOS:   copy Plugin/Polaris.vst3 to ~/Library/Audio/Plug-Ins/VST3
+            and Plugin/Polaris.component to ~/Library/Audio/Plug-Ins/Components
+            (Polaris.app is the standalone program). The build is not signed: the first time, open it
+            with a right click - Open, or allow it in System Settings - Privacy & Security.
+   Linux:   copy Plugin/Polaris.vst3 to ~/.vst3 (Plugin/Polaris is the standalone program)
+
+2. The presets
+   The factory bank, 128 programs (four pages of GROUP A ... D, PROGRAM 1 ... 8), is built into the plugin: at its
+   first start it writes it to Documents/Polaris/Banks. The folder Polaris here holds the same bank as a file, to have
+   it at hand. WRITE and Save Preset As store your sounds in Documents/Polaris/Banks/User.polarisbank; skins go to
+   Documents/Polaris/Skins (the display's menu: Skin, Export Skin).
+
+3. Scan for new plugins in your DAW and load Polaris as an instrument. It plays 4, 6 or 8 voices (the display's
+   menu: Voice Cards), in stereo, each voice with its own pan.
+
+Polaris is free software under the GNU General Public License v3 (LICENSE.txt). Its engine is taken from Vital by
+Matt Tytel; its arpeggiator comes from Corpuscular, which is based on Vital.
