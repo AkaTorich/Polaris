@@ -98,8 +98,14 @@ namespace polaris::key
 
 namespace polaris::line
 {
-    // The LEFT and RIGHT buses, so many volts to the plugin's full scale
-    constexpr double kBusVoltsAtFullScale = 8.0;
+    // The LEFT and RIGHT buses, so many volts to the plugin's full scale. One card alone puts about half a volt on
+    // a bus, eight of them on one key about four: at one volt a single voice is as loud as other instruments are,
+    // and VOLUME (which every preset keeps) takes the many-voiced sounds down to it. The factory programs' VOLUME
+    // is set by their measured loudness (tools/make_factory.py).
+    constexpr double kBusVoltsAtFullScale = 1.0;
+    // ... and what it was up to version 0.1.1, when a single voice came out some 18 dB quieter: a project saved
+    // then has its VOLUME turned down by as much when it is read, so it sounds as it was saved
+    constexpr double kBusVoltsBefore = 8.0;
     // How finely the model is stepped: the voices run at about this rate or above (a power of two times the host's
     // rate), High in the display's menu twice that
     constexpr double kVoiceRate = 88000.0;

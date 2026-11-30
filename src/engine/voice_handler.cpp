@@ -49,8 +49,16 @@ namespace polaris
 
     void PolarisVoiceHandler::apply (const Settings& s)
     {
-        polyphony_->set ((float) (s.unison ? 1 : voices_));
-        priority_->set ((float) (s.unison ? kLowest : kRoundRobin));
+        const int polyphony = s.unison ? 1 : voices_;
+        const VoicePriority priority = s.unison ? kLowest : kRoundRobin;
+        polyphony_->set ((float) polyphony);
+        priority_->set ((float) priority);
+        // ... and to the handler itself at once: it reads these inputs only while a voice sounds, so a chord struck
+        // right after UNISON was switched off found one voice and its keys took it from one another
+        if (polyphony != this->polyphony())
+            setPolyphony (polyphony);
+        setVoicePriority (priority);
+        setVoiceOverride (kSteal);
         setLegato (false);
     }
 }

@@ -389,6 +389,16 @@ namespace vital {
 
       void setPolyphony(int polyphony);
 
+      // Polaris: the priority and the override at once. process() reads them from its inputs only while a voice
+      // sounds, so the first keys struck after a change would be assigned by the settings before it.
+      force_inline void setVoicePriority(VoicePriority priority) {
+        voice_priority_ = priority;
+      }
+
+      force_inline void setVoiceOverride(VoiceOverride voice_override) {
+        voice_override_ = voice_override;
+      }
+
       force_inline void setVoiceKiller(const Output* killer) {
         voice_killer_ = killer;
       }

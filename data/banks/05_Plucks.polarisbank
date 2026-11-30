@@ -3,99 +3,648 @@
 <PolarisBank name="Plucks">
   <Preset name="Pluck">
     <p id="detune" v="0.5893"/>
-    <p id="vcf_freq" v="0.4"/>
-    <p id="vcf_res" v="0.4"/>
-    <p id="vcf_mod" v="0.55"/>
+    <p id="vcf_freq" v="0.3322"/>
+    <p id="vcf_res" v="0.5369"/>
+    <p id="vcf_mod" v="0.455"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4807"/>
     <p id="fenv_s" v="0"/>
-    <p id="fenv_r" v="0.45"/>
-    <p id="lenv_d" v="0.55"/>
+    <p id="fenv_r" v="0.4931"/>
+    <p id="lenv_d" v="0.6221"/>
     <p id="lenv_s" v="0"/>
-    <p id="lenv_r" v="0.45"/>
+    <p id="lenv_r" v="0.5745"/>
+    <p id="volume" v="0.4638"/>
   </Preset>
   <Preset name="Arp Pluck">
     <p id="osc1_wave" v="1"/>
-    <p id="pulse_width" v="0.6"/>
-    <p id="vcf_freq" v="0.45"/>
-    <p id="vcf_res" v="0.55"/>
-    <p id="vcf_mod" v="0.5"/>
+    <p id="pulse_width" v="0.5556"/>
+    <p id="vcf_freq" v="0.3585"/>
+    <p id="vcf_res" v="0.6994"/>
+    <p id="vcf_mod" v="0.4202"/>
     <p id="vcf_osc2" v="0"/>
-    <p id="fenv_d" v="0.42"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4512"/>
     <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.4593"/>
+    <p id="lenv_d" v="0.5883"/>
     <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5407"/>
+    <p id="volume" v="0.4747"/>
   </Preset>
   <Preset name="Glass Pluck">
-    <p id="xmod" v="1"/>
+    <p id="sync" v="1"/>
     <p id="osc2_freq" v="0.5984"/>
-    <p id="vcf_freq" v="0.65"/>
-    <p id="vcf_res" v="0.2"/>
-    <p id="vcf_mod" v="0.3"/>
-    <p id="vcf_osc2" v="0"/>
-    <p id="fenv_d" v="0.5"/>
-    <p id="fenv_s" v="0"/>
-    <p id="fenv_r" v="0.5"/>
-    <p id="lenv_d" v="0.6"/>
+    <p id="vcf_freq" v="0.4322"/>
+    <p id="vcf_res" v="0.4393"/>
+    <p id="vcf_mod" v="0.3159"/>
+    <p id="vcf_osc1" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.5193"/>
+    <p id="fenv_s" v="0.097"/>
+    <p id="fenv_r" v="0.5407"/>
+    <p id="lenv_d" v="0.6697"/>
     <p id="lenv_s" v="0"/>
-    <p id="lenv_r" v="0.55"/>
+    <p id="lenv_r" v="0.6007"/>
+    <p id="volume" v="0.42"/>
   </Preset>
   <Preset name="Sync Pluck">
     <p id="sync" v="1"/>
     <p id="osc2_freq" v="0.4016"/>
-    <p id="vcf_freq" v="0.5"/>
-    <p id="vcf_res" v="0.35"/>
-    <p id="vcf_mod" v="0.4"/>
+    <p id="vcf_freq" v="0.3874"/>
+    <p id="vcf_res" v="0.5369"/>
+    <p id="vcf_mod" v="0.368"/>
     <p id="vcf_osc1" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4931"/>
     <p id="fenv_s" v="0"/>
-    <p id="fenv_r" v="0.45"/>
-    <p id="lenv_d" v="0.55"/>
+    <p id="fenv_r" v="0.4931"/>
+    <p id="lenv_d" v="0.6221"/>
     <p id="lenv_s" v="0"/>
-    <p id="lenv_r" v="0.45"/>
+    <p id="lenv_r" v="0.5588"/>
+    <p id="volume" v="0.4404"/>
+  </Preset>
+  <Preset name="Square Arp">
+    <p id="osc1_wave" v="1"/>
+    <p id="vcf_freq" v="0.3737"/>
+    <p id="vcf_res" v="0.7586"/>
+    <p id="vcf_mod" v="0.368"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4669"/>
+    <p id="fenv_s" v="0.048"/>
+    <p id="fenv_r" v="0.4593"/>
+    <p id="lenv_d" v="0.5745"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5193"/>
+    <p id="volume" v="0.4079"/>
+  </Preset>
+  <Preset name="Resonant Pluck">
+    <p id="vcf_freq" v="0.3115"/>
+    <p id="vcf_res" v="0.9514"/>
+    <p id="vcf_mod" v="0.5072"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4931"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.4931"/>
+    <p id="lenv_d" v="0.6221"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5745"/>
+    <p id="volume" v="0.4509"/>
+  </Preset>
+  <Preset name="Bubble Pluck">
+    <p id="osc1_wave" v="1"/>
+    <p id="vcf_freq" v="0.3415"/>
+    <p id="vcf_res" v="0.9661"/>
+    <p id="vcf_mod" v="0.455"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.3993"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.4117"/>
+    <p id="lenv_d" v="0.5745"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5407"/>
+    <p id="volume" v="0.3425"/>
+  </Preset>
+  <Preset name="Dark Pluck">
+    <p id="detune" v="0.5893"/>
+    <p id="osc1_freq" v="0.125"/>
+    <p id="osc2_freq" v="0.2049"/>
+    <p id="vcf_freq" v="0.2874"/>
+    <p id="vcf_res" v="0.4393"/>
+    <p id="vcf_mod" v="0.368"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4931"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.4931"/>
+    <p id="lenv_d" v="0.6402"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5745"/>
+    <p id="volume" v="0.5019"/>
+  </Preset>
+  <Preset name="Bright Pluck">
+    <p id="detune" v="0.5744"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="vcf_freq" v="0.4322"/>
+    <p id="vcf_res" v="0.5369"/>
+    <p id="vcf_mod" v="0.4898"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.5043"/>
+    <p id="fenv_s" v="0.048"/>
+    <p id="fenv_r" v="0.5193"/>
+    <p id="lenv_d" v="0.6402"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5883"/>
+    <p id="volume" v="0.4385"/>
+  </Preset>
+  <Preset name="Long Pluck">
+    <p id="detune" v="0.6042"/>
+    <p id="vcf_freq" v="0.3322"/>
+    <p id="vcf_res" v="0.5744"/>
+    <p id="vcf_mod" v="0.4202"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.6221"/>
+    <p id="fenv_s" v="0.048"/>
+    <p id="fenv_r" v="0.6221"/>
+    <p id="lenv_d" v="0.7634"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.682"/>
+    <p id="volume" v="0.3646"/>
+  </Preset>
+  <Preset name="Tick Pluck">
+    <p id="vcf_freq" v="0.3874"/>
+    <p id="vcf_res" v="0.6344"/>
+    <p id="vcf_mod" v="0.4028"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.3303"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.3517"/>
+    <p id="lenv_d" v="0.4931"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.4593"/>
+    <p id="volume" v="0.4529"/>
+  </Preset>
+  <Preset name="Fifth Pluck">
+    <p id="osc2_freq" v="0.3197"/>
+    <p id="vcf_freq" v="0.3503"/>
+    <p id="vcf_res" v="0.5369"/>
+    <p id="vcf_mod" v="0.4202"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4807"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.4931"/>
+    <p id="lenv_d" v="0.6221"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5745"/>
+    <p id="volume" v="0.4443"/>
+  </Preset>
+  <Preset name="Octave Pluck">
+    <p id="detune" v="0.5595"/>
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.2222"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_freq" v="0.3737"/>
+    <p id="vcf_res" v="0.6065"/>
+    <p id="vcf_mod" v="0.3854"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4593"/>
+    <p id="fenv_s" v="0.048"/>
+    <p id="fenv_r" v="0.4931"/>
+    <p id="lenv_d" v="0.6007"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5588"/>
+    <p id="volume" v="0.3256"/>
+  </Preset>
+  <Preset name="PWM Pluck">
+    <p id="lfo_rate" v="0.6962"/>
+    <p id="pwm_depth" v="0.3549"/>
+    <p id="pwm_osc1" v="1"/>
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.4444"/>
+    <p id="vcf_freq" v="0.3585"/>
+    <p id="vcf_res" v="0.5369"/>
+    <p id="vcf_mod" v="0.4028"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4931"/>
+    <p id="fenv_s" v="0.048"/>
+    <p id="fenv_r" v="0.4931"/>
+    <p id="lenv_d" v="0.6402"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5745"/>
+    <p id="volume" v="0.3991"/>
+  </Preset>
+  <Preset name="Breath Pluck">
+    <p id="vcf_freq" v="0.4115"/>
+    <p id="vcf_res" v="0.732"/>
+    <p id="vcf_mod" v="0.368"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_noise" v="1"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4331"/>
+    <p id="fenv_s" v="0.048"/>
+    <p id="fenv_r" v="0.4593"/>
+    <p id="lenv_d" v="0.6007"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5407"/>
+    <p id="volume" v="0.4272"/>
+  </Preset>
+  <Preset name="Unison Pluck">
+    <p id="unison" v="1"/>
+    <p id="detune" v="0.619"/>
+    <p id="vcf_freq" v="0.3503"/>
+    <p id="vcf_res" v="0.5369"/>
+    <p id="vcf_mod" v="0.455"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4931"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.4931"/>
+    <p id="lenv_d" v="0.6221"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5745"/>
+    <p id="volume" v="0.3243"/>
+    <p id="spread" v="2"/>
+  </Preset>
+  <Preset name="Dream Pluck">
+    <p id="detune" v="0.6488"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="vcf_freq" v="0.3874"/>
+    <p id="vcf_res" v="0.4925"/>
+    <p id="vcf_mod" v="0.3854"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.5407"/>
+    <p id="fenv_s" v="0.0724"/>
+    <p id="fenv_r" v="0.6558"/>
+    <p id="lenv_d" v="0.7035"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.7297"/>
+    <p id="volume" v="0.3802"/>
+    <p id="spread" v="2"/>
+    <p id="pan1" v="0.25"/>
+    <p id="pan2" v="0.75"/>
+    <p id="pan3" v="0.1"/>
+    <p id="pan4" v="0.9"/>
+    <p id="pan5" v="0.4"/>
+    <p id="pan6" v="0.6"/>
+    <p id="pan7" v="0"/>
+    <p id="pan8" v="1"/>
+  </Preset>
+  <Preset name="Trance Pluck">
+    <p id="detune" v="0.6339"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="vcf_freq" v="0.4115"/>
+    <p id="vcf_res" v="0.6344"/>
+    <p id="vcf_mod" v="0.4376"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4512"/>
+    <p id="fenv_s" v="0.048"/>
+    <p id="fenv_r" v="0.4593"/>
+    <p id="lenv_d" v="0.5745"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5407"/>
+    <p id="volume" v="0.4996"/>
+  </Preset>
+  <Preset name="Hollow Pluck">
+    <p id="detune" v="0.5744"/>
+    <p id="osc1_wave" v="1"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_freq" v="0.3322"/>
+    <p id="vcf_res" v="0.4393"/>
+    <p id="vcf_mod" v="0.3854"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4807"/>
+    <p id="fenv_s" v="0.048"/>
+    <p id="fenv_r" v="0.4931"/>
+    <p id="lenv_d" v="0.6221"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5745"/>
+    <p id="volume" v="0.2991"/>
+  </Preset>
+  <Preset name="Pop Corn">
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.3333"/>
+    <p id="vcf_freq" v="0.4807"/>
+    <p id="vcf_res" v="0.6994"/>
+    <p id="vcf_mod" v="0.2985"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.3698"/>
+    <p id="fenv_s" v="0.097"/>
+    <p id="fenv_r" v="0.3855"/>
+    <p id="lenv_d" v="0.4807"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.4117"/>
+    <p id="volume" v="0.4929"/>
+  </Preset>
+  <Preset name="Water Drop">
+    <p id="osc1_wave" v="1"/>
+    <p id="vcf_freq" v="0.3222"/>
+    <p id="vcf_res" v="0.9758"/>
+    <p id="vcf_mod" v="0.4724"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_a" v="0.3693"/>
+    <p id="fenv_d" v="0.4331"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.4331"/>
+    <p id="lenv_d" v="0.5588"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5193"/>
+    <p id="volume" v="0.3505"/>
+  </Preset>
+  <Preset name="Rubber Band">
+    <p id="portamento" v="0.2403"/>
+    <p id="pulse_width" v="0.3333"/>
+    <p id="osc2_freq" v="0.0082"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_freq" v="0.3503"/>
+    <p id="vcf_res" v="0.7807"/>
+    <p id="vcf_mod" v="0.4028"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4669"/>
+    <p id="fenv_s" v="0.048"/>
+    <p id="fenv_r" v="0.4931"/>
+    <p id="lenv_d" v="0.6007"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5407"/>
+    <p id="volume" v="0.3805"/>
+  </Preset>
+  <Preset name="Ice Pick">
+    <p id="osc1_freq" v="0.625"/>
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.8889"/>
+    <p id="vcf_freq" v="0.5544"/>
+    <p id="vcf_res" v="0.6588"/>
+    <p id="vcf_mod" v="0.2637"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.3517"/>
+    <p id="fenv_s" v="0.097"/>
+    <p id="fenv_r" v="0.3855"/>
+    <p id="lenv_d" v="0.5043"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.4931"/>
+    <p id="volume" v="0.5593"/>
+  </Preset>
+  <Preset name="Laser Harp">
+    <p id="sync" v="1"/>
+    <p id="osc2_freq" v="0.7131"/>
+    <p id="vcf_freq" v="0.4115"/>
+    <p id="vcf_res" v="0.6588"/>
+    <p id="vcf_mod" v="0.3854"/>
+    <p id="vcf_osc1" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.6007"/>
+    <p id="fenv_s" v="0.048"/>
+    <p id="fenv_r" v="0.6007"/>
+    <p id="lenv_d" v="0.7035"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.6221"/>
+    <p id="volume" v="0.3528"/>
+  </Preset>
+  <Preset name="Pizzicato">
+    <p id="detune" v="0.5744"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="vcf_freq" v="0.3737"/>
+    <p id="vcf_res" v="0.3743"/>
+    <p id="vcf_mod" v="0.368"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4331"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.4593"/>
+    <p id="lenv_d" v="0.5588"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5407"/>
+    <p id="volume" v="0.5139"/>
+  </Preset>
+  <Preset name="Harp">
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="vcf_freq" v="0.3503"/>
+    <p id="vcf_res" v="0.293"/>
+    <p id="vcf_mod" v="0.3507"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.6007"/>
+    <p id="fenv_s" v="0.097"/>
+    <p id="fenv_r" v="0.6221"/>
+    <p id="lenv_d" v="0.7746"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.7035"/>
+    <p id="volume" v="0.4885"/>
+  </Preset>
+  <Preset name="Nylon Guitar">
+    <p id="pulse_width" v="0.1111"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_freq" v="0.3222"/>
+    <p id="vcf_res" v="0.293"/>
+    <p id="vcf_mod" v="0.368"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.5193"/>
+    <p id="fenv_s" v="0.0724"/>
+    <p id="fenv_r" v="0.5407"/>
+    <p id="lenv_d" v="0.7297"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5745"/>
+    <p id="volume" v="0.47"/>
+  </Preset>
+  <Preset name="Steel Guitar">
+    <p id="detune" v="0.5595"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="vcf_freq" v="0.4"/>
+    <p id="vcf_res" v="0.4393"/>
+    <p id="vcf_mod" v="0.368"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.5588"/>
+    <p id="fenv_s" v="0.097"/>
+    <p id="fenv_r" v="0.5407"/>
+    <p id="lenv_d" v="0.7634"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.6007"/>
+    <p id="volume" v="0.3762"/>
+  </Preset>
+  <Preset name="Muted Guitar">
+    <p id="vcf_freq" v="0.3415"/>
+    <p id="vcf_res" v="0.4393"/>
+    <p id="vcf_mod" v="0.3333"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.3698"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.3855"/>
+    <p id="lenv_d" v="0.5043"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.4331"/>
+    <p id="volume" v="0.4742"/>
+  </Preset>
+  <Preset name="Twelve String">
+    <p id="detune" v="0.6488"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="vcf_freq" v="0.4222"/>
+    <p id="vcf_res" v="0.4393"/>
+    <p id="vcf_mod" v="0.3507"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.5745"/>
+    <p id="fenv_s" v="0.097"/>
+    <p id="fenv_r" v="0.5745"/>
+    <p id="lenv_d" v="0.7746"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.6221"/>
+    <p id="volume" v="0.3542"/>
+    <p id="spread" v="2"/>
+  </Preset>
+  <Preset name="Koto">
+    <p id="sync" v="1"/>
+    <p id="osc2_freq" v="0.5164"/>
+    <p id="vcf_freq" v="0.3737"/>
+    <p id="vcf_res" v="0.732"/>
+    <p id="vcf_mod" v="0.368"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.5407"/>
+    <p id="fenv_s" v="0.0724"/>
+    <p id="fenv_r" v="0.5407"/>
+    <p id="lenv_d" v="0.7216"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.6221"/>
+    <p id="volume" v="0.3096"/>
+  </Preset>
+  <Preset name="Shamisen">
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.8444"/>
+    <p id="vcf_freq" v="0.4322"/>
+    <p id="vcf_res" v="0.8295"/>
+    <p id="vcf_mod" v="0.3333"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4593"/>
+    <p id="fenv_s" v="0.097"/>
+    <p id="fenv_r" v="0.4931"/>
+    <p id="lenv_d" v="0.6402"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5407"/>
+    <p id="volume" v="0.4493"/>
+  </Preset>
+  <Preset name="Banjo">
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.8889"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="vcf_freq" v="0.5115"/>
+    <p id="vcf_res" v="0.732"/>
+    <p id="vcf_mod" v="0.2637"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4117"/>
+    <p id="fenv_s" v="0.1479"/>
+    <p id="fenv_r" v="0.4593"/>
+    <p id="lenv_d" v="0.6007"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.4931"/>
+    <p id="volume" v="0.5051"/>
+  </Preset>
+  <Preset name="Sitar">
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.7778"/>
+    <p id="sync" v="1"/>
+    <p id="osc2_freq" v="0.6311"/>
+    <p id="vcf_freq" v="0.3737"/>
+    <p id="vcf_res" v="0.9075"/>
+    <p id="vcf_mod" v="0.4028"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.6697"/>
+    <p id="fenv_s" v="0.0724"/>
+    <p id="fenv_r" v="0.6007"/>
+    <p id="lenv_d" v="0.7634"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.6221"/>
+    <p id="volume" v="0.2698"/>
+  </Preset>
+  <Preset name="Mandolin">
+    <p id="detune" v="0.619"/>
+    <p id="lfo_rate" v="0.8872"/>
+    <p id="lfo_wave" v="1"/>
+    <p id="fm_depth" v="0.2584"/>
+    <p id="fm_filter" v="1"/>
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.6667"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_freq" v="0.4585"/>
+    <p id="vcf_res" v="0.5744"/>
+    <p id="vcf_mod" v="0.2463"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.5407"/>
+    <p id="fenv_s" v="0.2021"/>
+    <p id="fenv_r" v="0.4931"/>
+    <p id="lenv_d" v="0.6221"/>
+    <p id="lenv_s" v="0.561"/>
+    <p id="lenv_r" v="0.5193"/>
+    <p id="volume" v="0.2901"/>
+  </Preset>
+  <Preset name="Oud">
+    <p id="detune" v="0.5893"/>
+    <p id="pulse_width" v="0.6667"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_freq" v="0.3115"/>
+    <p id="vcf_res" v="0.5369"/>
+    <p id="vcf_mod" v="0.368"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4931"/>
+    <p id="fenv_s" v="0.0724"/>
+    <p id="fenv_r" v="0.5193"/>
+    <p id="lenv_d" v="0.6932"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5588"/>
+    <p id="volume" v="0.4858"/>
+  </Preset>
+  <Preset name="Zither">
+    <p id="detune" v="0.7232"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="vcf_freq" v="0.4459"/>
+    <p id="vcf_res" v="0.4393"/>
+    <p id="vcf_mod" v="0.3333"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.5588"/>
+    <p id="fenv_s" v="0.1222"/>
+    <p id="fenv_r" v="0.6007"/>
+    <p id="lenv_d" v="0.7848"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.6697"/>
+    <p id="volume" v="0.3508"/>
   </Preset>
   <Preset name="Marimba">
     <p id="osc1_wave" v="1"/>
     <p id="osc2_freq" v="0.5984"/>
     <p id="osc2_wave" v="1"/>
-    <p id="vcf_res" v="0.3"/>
-    <p id="vcf_mod" v="0.25"/>
+    <p id="vcf_freq" v="0.4115"/>
+    <p id="vcf_res" v="0.293"/>
+    <p id="vcf_mod" v="0.2463"/>
     <p id="vcf_osc2" v="1"/>
-    <p id="fenv_d" v="0.42"/>
-    <p id="fenv_s" v="0"/>
-    <p id="lenv_d" v="0.52"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.4331"/>
+    <p id="fenv_s" v="0.048"/>
+    <p id="fenv_r" v="0.4593"/>
+    <p id="lenv_d" v="0.6007"/>
     <p id="lenv_s" v="0"/>
-    <p id="lenv_r" v="0.45"/>
-  </Preset>
-  <Preset name="Harp">
-    <p id="osc2_freq" v="0.4016"/>
-    <p id="vcf_freq" v="0.5"/>
-    <p id="vcf_res" v="0.2"/>
-    <p id="vcf_osc2" v="1"/>
-    <p id="fenv_d" v="0.6"/>
-    <p id="fenv_s" v="0"/>
-    <p id="fenv_r" v="0.6"/>
-    <p id="lenv_d" v="0.75"/>
-    <p id="lenv_s" v="0"/>
-    <p id="lenv_r" v="0.7"/>
+    <p id="lenv_r" v="0.5407"/>
+    <p id="volume" v="0.3954"/>
   </Preset>
   <Preset name="Kalimba">
-    <p id="xmod" v="1"/>
-    <p id="osc2_freq" v="0.5164"/>
-    <p id="vcf_freq" v="0.5"/>
-    <p id="vcf_res" v="0.5"/>
-    <p id="vcf_mod" v="0.3"/>
-    <p id="vcf_osc2" v="0"/>
-    <p id="fenv_d" v="0.42"/>
-    <p id="fenv_s" v="0"/>
-    <p id="lenv_d" v="0.52"/>
-    <p id="lenv_s" v="0"/>
-    <p id="lenv_r" v="0.45"/>
-  </Preset>
-  <Preset name="Square Arp">
     <p id="osc1_wave" v="1"/>
-    <p id="vcf_freq" v="0.5"/>
-    <p id="vcf_res" v="0.6"/>
-    <p id="vcf_mod" v="0.4"/>
-    <p id="vcf_osc2" v="0"/>
-    <p id="fenv_d" v="0.4"/>
-    <p id="fenv_s" v="0"/>
+    <p id="osc2_freq" v="0.7131"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_freq" v="0.4"/>
+    <p id="vcf_res" v="0.6065"/>
+    <p id="vcf_mod" v="0.3159"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.3855"/>
+    <p id="fenv_s" v="0.0724"/>
+    <p id="fenv_r" v="0.4117"/>
+    <p id="lenv_d" v="0.6558"/>
     <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.6007"/>
+    <p id="volume" v="0.3238"/>
+  </Preset>
+  <Preset name="Xylophone">
+    <p id="osc1_freq" v="0.625"/>
+    <p id="osc1_wave" v="1"/>
+    <p id="osc2_freq" v="0.7131"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_freq" v="0.5059"/>
+    <p id="vcf_res" v="0.4393"/>
+    <p id="vcf_mod" v="0.2376"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.3517"/>
+    <p id="fenv_s" v="0.048"/>
+    <p id="fenv_r" v="0.4117"/>
+    <p id="lenv_d" v="0.5407"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.4931"/>
+    <p id="volume" v="0.4501"/>
   </Preset>
 </PolarisBank>

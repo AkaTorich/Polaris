@@ -4,7 +4,7 @@
 # Build: build.cmd (Windows, Visual Studio 2026, from a mapped drive: JUCE tools dislike Cyrillic paths).
 cmake_minimum_required(VERSION 3.22)
 
-project(Polaris VERSION 0.1.1 LANGUAGES C CXX)
+project(Polaris VERSION 0.1.2 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

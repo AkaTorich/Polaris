@@ -1,0 +1,113 @@
+# Polaris, the factory bank Strings: sections, string machines and solo strings. Two sawtooths a little apart, the
+# filter following the keyboard and hardly moved by its envelope, a bowed attack and a release that rings on; the
+# vibrato is the LFO's, the ensemble the detuning, the cards' spread and the pulse width.
+from .sound import *
+
+FILE, NAME, PLAY = "02_Strings", "Strings", "chord"
+
+
+def vibrato(cents, hertz):
+    return dict(fm_osc1=1, fm_osc2=1, fm_depth=vib(cents), lfo_rate=rate(hertz))
+
+
+BOW_L = lenv(0.18, 0.8, 1.0, 0.7)
+BOW_F = fenv(0.25, 1.0, part(0.8), 0.7)
+
+PRESETS = [
+    # ---- sections
+    p("Polar Strings", BOW_F, BOW_L, vibrato(7, 5.6), osc2_freq=st(12), detune=ct(5), vcf_kbd=1, vcf_freq=hz(420),
+      vcf_res=q(0.7), vcf_mod=sweep(1.2)),
+    p("Violins", fenv(0.15, 0.8, part(0.8), 0.5), lenv(0.1, 0.7, 1.0, 0.5), vibrato(9, 6.2), osc2_freq=st(12),
+      detune=ct(4), vcf_kbd=1, vcf_freq=hz(650), vcf_res=q(0.8), vcf_mod=sweep(0.9)),
+    p("Violas", fenv(0.18, 0.9, part(0.8), 0.5), lenv(0.13, 0.7, 1.0, 0.5), vibrato(7, 5.6), osc1_wave=PULSE,
+      pulse_width=duty(35), detune=ct(5), vcf_kbd=1, vcf_freq=hz(430), vcf_res=q(0.8), vcf_mod=sweep(1.0)),
+    p("Cello Section", fenv(0.2, 0.9, part(0.7), 0.5), lenv(0.14, 0.7, 1.0, 0.5), vibrato(8, 5.2), osc1_freq=F16,
+      osc2_freq=st(0), detune=ct(6), vcf_kbd=1, vcf_freq=hz(260), vcf_res=q(0.9), vcf_mod=sweep(1.4)),
+    p("Double Basses", fenv(0.18, 0.8, part(0.7), 0.4), lenv(0.12, 0.7, 1.0, 0.4), vibrato(5, 4.8), osc1_freq=F16,
+      osc2_freq=st(-12), detune=ct(5), vcf_kbd=1, vcf_freq=hz(200), vcf_res=q(0.8), vcf_mod=sweep(1.2),
+      play="chord:-12"),
+    p("High Strings", fenv(0.2, 0.9, part(0.8), 0.6), lenv(0.15, 0.8, 1.0, 0.6), vibrato(8, 6.0), osc1_freq=F4,
+      osc2_freq=st(12), detune=ct(6), vcf_kbd=1, vcf_freq=hz(800), vcf_res=q(0.7), vcf_mod=sweep(0.7)),
+    p("Orchestra", BOW_F, lenv(0.16, 0.8, 1.0, 0.8), vibrato(6, 5.5), osc1_freq=F16, osc2_freq=st(12), detune=ct(7),
+      spread=AGED, vcf_kbd=1, vcf_freq=hz(430), vcf_res=q(0.7), vcf_mod=sweep(1.1)),
+    p("Tutti", fenv(0.12, 0.8, part(0.75), 0.6), lenv(0.09, 0.8, 1.0, 0.6), vibrato(7, 5.7), WIDE, osc1_freq=F16,
+      osc2_freq=st(0), detune=ct(9), spread=AGED, vcf_kbd=1, vcf_freq=hz(380), vcf_res=q(0.8), vcf_mod=sweep(1.5)),
+    p("Chamber Strings", fenv(0.16, 0.8, part(0.8), 0.45), lenv(0.12, 0.7, 1.0, 0.45), vibrato(6, 5.8), CLOSE,
+      voices=V4, spread=EVEN, detune=ct(4), vcf_kbd=1, vcf_freq=hz(450), vcf_res=q(0.8), vcf_mod=sweep(1.0)),
+    p("Wide Strings", BOW_F, lenv(0.2, 0.8, 1.0, 0.8), WIDE, osc2_freq=st(12), detune=ct(12), spread=AGED,
+      vcf_kbd=1, vcf_freq=hz(520), vcf_res=q(0.7), vcf_mod=sweep(0.8)),
+    p("Bright Strings", fenv(0.15, 0.8, part(0.8), 0.6), lenv(0.12, 0.8, 1.0, 0.6), vibrato(7, 5.9),
+      osc2_freq=st(12), detune=ct(6), vcf_kbd=1, vcf_freq=hz(900), vcf_res=q(1.0), vcf_mod=sweep(0.8)),
+    p("Dark Strings", fenv(0.3, 1.0, part(0.8), 0.8), lenv(0.25, 0.9, 1.0, 0.8), vibrato(6, 5.2), detune=ct(7),
+      vcf_kbd=1, vcf_freq=hz(240), vcf_res=q(0.7), vcf_mod=sweep(0.9)),
+    p("Sordino", fenv(0.25, 1.0, part(0.8), 0.6), lenv(0.2, 0.8, 1.0, 0.6), vibrato(6, 5.5), osc1_wave=PULSE,
+      pulse_width=duty(44), detune=ct(5), vcf_kbd=1, vcf_freq=hz(210), vcf_res=q(0.6), vcf_mod=sweep(0.5)),
+    p("Fifth Strings", BOW_F, BOW_L, vibrato(6, 5.6), osc2_freq=st(7), vcf_kbd=1, vcf_freq=hz(450),
+      vcf_res=q(0.7), vcf_mod=sweep(1.0)),
+    p("Detuned Strings", BOW_F, BOW_L, detune=ct(25), spread=AGED, vcf_kbd=1, vcf_freq=hz(480), vcf_res=q(0.7),
+      vcf_mod=sweep(0.9)),
+    p("Harmonic Strings", BOW_F, BOW_L, vibrato(6, 5.8), osc2_freq=st(19), vcf_osc2=HALF, vcf_kbd=1,
+      vcf_freq=hz(600), vcf_res=q(0.8), vcf_mod=sweep(0.8)),
+    # ---- string machines: the pulse width moved by the LFO
+    p("Ensemble", fenv(0.2, 0.8, 1.0, 0.8), lenv(0.2, 0.8, 1.0, 0.8), osc1_wave=PULSE, pulse_width=duty(38),
+      pwm_osc1=1, pwm_depth=pwm(18), lfo_rate=rate(0.8), detune=ct(10), vcf_kbd=1, vcf_freq=hz(500),
+      vcf_res=q(0.65), vcf_mod=0.0),
+    p("Analog Strings", BOW_F, BOW_L, osc1_wave=PULSE, pulse_width=duty(40), pwm_osc1=1, pwm_depth=pwm(14),
+      lfo_rate=rate(0.8), detune=ct(7), spread=AGED, vcf_kbd=1, vcf_freq=hz(480), vcf_res=q(0.65),
+      vcf_mod=sweep(0.6)),
+    p("String Machine", fenv(0.06, 0.6, 1.0, 0.6), lenv(0.06, 0.6, 1.0, 0.6), osc1_wave=PULSE, osc2_wave=PULSE,
+      pulse_width=duty(30), pwm_osc1=1, pwm_depth=pwm(16), lfo_rate=rate(0.7), osc2_freq=st(12), detune=ct(6),
+      vcf_kbd=1, vcf_freq=hz(700), vcf_res=q(0.6), vcf_mod=0.0),
+    p("Slow Strings", fenv(1.2, 1.5, part(0.85), 1.4), lenv(0.9, 1.0, 1.0, 1.4), osc2_wave=PULSE,
+      pulse_width=duty(40), pwm_osc2=1, pwm_depth=pwm(15), lfo_rate=rate(0.6), detune=ct(7), vcf_kbd=1,
+      vcf_freq=hz(330), vcf_res=q(0.7), vcf_mod=sweep(1.2)),
+    p("Choir Strings", BOW_F, BOW_L, osc1_wave=PULSE, osc2_wave=PULSE, pulse_width=duty(30), pwm_osc1=1,
+      pwm_osc2=1, pwm_depth=pwm(14), lfo_rate=rate(1.4), vcf_noise=HALF, detune=ct(6), vcf_kbd=1,
+      vcf_freq=hz(280), vcf_res=q(1.6), vcf_mod=sweep(0.8)),
+    p("Shimmer Strings", BOW_F, BOW_L, osc2_wave=PULSE, pulse_width=duty(35), pwm_osc2=1, pwm_depth=pwm(10),
+      lfo_rate=rate(5.0), osc2_freq=st(12), detune=ct(5), vcf_kbd=1, vcf_freq=hz(650), vcf_res=q(0.8),
+      vcf_mod=sweep(0.6)),
+    p("Octave Bows", BOW_F, BOW_L, osc2_wave=PULSE, pulse_width=duty(30), pwm_osc2=1, pwm_depth=pwm(12),
+      lfo_rate=rate(0.9), osc2_freq=st(-12), detune=ct(6), vcf_kbd=1, vcf_freq=hz(420), vcf_res=q(0.7),
+      vcf_mod=sweep(0.9)),
+    p("Hollow Bows", BOW_F, BOW_L, vibrato(6, 5.4), osc1_wave=PULSE, osc2_wave=PULSE, detune=ct(6), vcf_kbd=1,
+      vcf_freq=hz(380), vcf_res=q(0.7), vcf_mod=sweep(0.8)),
+    p("Vintage Ensemble", fenv(0.12, 0.8, 1.0, 0.7), lenv(0.12, 0.8, 1.0, 0.7), vibrato(6, 0.7), WIDE,
+      detune=ct(16), spread=AGED, vcf_kbd=1, vcf_freq=hz(560), vcf_res=q(0.6), vcf_mod=0.0),
+    # ---- the bow's stroke
+    p("Marcato", fenv(0.01, 0.25, part(0.6), 0.3), lenv(0.015, 0.5, db(-2), 0.3), osc2_freq=st(12), detune=ct(5),
+      vcf_kbd=1, vcf_freq=hz(380), vcf_res=q(0.9), vcf_mod=sweep(1.8)),
+    p("Spiccato", fenv(0.003, 0.18, part(0.3), 0.25), lenv(0.004, 0.4, 0.0, 0.3), detune=ct(5), vcf_kbd=1,
+      vcf_freq=hz(300), vcf_res=q(0.9), vcf_mod=sweep(2.4), play="keys"),
+    p("Legato Strings", fenv(0.3, 1.0, part(0.8), 0.7), lenv(0.22, 0.8, 1.0, 0.7), vibrato(7, 5.5), detune=ct(6),
+      portamento=glide(0.06), vcf_kbd=1, vcf_freq=hz(450), vcf_res=q(0.7), vcf_mod=sweep(0.9)),
+    p("String Swell", fenv(1.6, 1.5, 1.0, 1.0), lenv(1.2, 1.0, 1.0, 1.0), vibrato(7, 5.6), osc2_freq=st(12),
+      detune=ct(6), vcf_kbd=1, vcf_freq=hz(260), vcf_res=q(0.8), vcf_mod=sweep(1.8)),
+    p("Sweep Strings", fenv(1.5, 2.0, part(0.6), 0.9), lenv(0.15, 0.9, 1.0, 0.9), detune=ct(8), vcf_freq=hz(300),
+      vcf_res=q(1.8), vcf_mod=sweep(3.0)),
+    p("Tremolo Strings", BOW_F, lenv(0.08, 0.7, 1.0, 0.5), osc2_freq=st(12), detune=ct(5), fm_filter=1,
+      lfo_wave=SQUARE, lfo_rate=rate(9), fm_depth=wob(0.7), vcf_kbd=1, vcf_freq=hz(380), vcf_res=q(0.9),
+      vcf_mod=sweep(0.8)),
+    p("Tremolando", BOW_F, lenv(0.1, 0.7, 1.0, 0.6), detune=ct(6), fm_filter=1, lfo_rate=rate(11),
+      fm_depth=wob(0.45), vcf_kbd=1, vcf_freq=hz(420), vcf_res=q(1.0), vcf_mod=sweep(0.8)),
+    p("Phase Strings", BOW_F, BOW_L, detune=ct(8), fm_filter=1, lfo_rate=rate(0.3), fm_depth=wob(0.6), vcf_kbd=1,
+      vcf_freq=hz(420), vcf_res=q(2.0), vcf_mod=sweep(0.5)),
+    p("Resonant Strings", BOW_F, BOW_L, vibrato(6, 5.6), detune=ct(6), vcf_osc2=HALF, vcf_kbd=1,
+      vcf_freq=hz(330), vcf_res=q(3.0), vcf_mod=sweep(0.6)),
+    p("Rosin Bows", fenv(0.12, 0.7, part(0.75), 0.5), lenv(0.1, 0.7, 1.0, 0.5), vibrato(7, 5.8), detune=ct(5),
+      vcf_noise=HALF, vcf_kbd=1, vcf_freq=hz(520), vcf_res=q(1.2), vcf_mod=sweep(1.0)),
+    p("Suspense", fenv(0.6, 1.2, part(0.8), 0.9), lenv(0.5, 1.0, 1.0, 0.9), osc2_freq=st(1), fm_filter=1,
+      lfo_rate=rate(7.5), fm_depth=wob(0.3), vcf_kbd=1, vcf_freq=hz(400), vcf_res=q(1.4), vcf_mod=sweep(0.8)),
+    # ---- solo strings
+    p("Solo Violin", fenv(0.08, 0.6, part(0.8), 0.25), lenv(0.07, 0.6, 1.0, 0.25), vibrato(12, 6.0), CENTRE,
+      osc2_wave=PULSE, pulse_width=duty(25), vcf_osc2=HALF, portamento=glide(0.03), vcf_kbd=1, vcf_freq=hz(600),
+      vcf_res=q(1.4), vcf_mod=sweep(0.8), play="lead"),
+    p("Solo Cello", fenv(0.1, 0.7, part(0.75), 0.3), lenv(0.09, 0.6, 1.0, 0.3), vibrato(9, 5.4), CENTRE,
+      osc1_freq=F16, osc2_freq=st(-12), osc2_wave=PULSE, pulse_width=duty(30), vcf_osc2=HALF,
+      portamento=glide(0.04), vcf_kbd=1, vcf_freq=hz(420), vcf_res=q(1.5), vcf_mod=sweep(1.0), play="lead"),
+    p("Fiddle", fenv(0.03, 0.4, part(0.75), 0.2), lenv(0.03, 0.5, 1.0, 0.2), vibrato(10, 6.6), CENTRE,
+      osc1_wave=PULSE, pulse_width=duty(20), detune=ct(3), portamento=glide(0.02), vcf_kbd=1, vcf_freq=hz(700),
+      vcf_res=q(2.0), vcf_mod=sweep(0.9), play="lead"),
+    p("Unison Strings", fenv(0.25, 1.0, part(0.8), 0.7), lenv(0.2, 0.8, 1.0, 0.7), vibrato(6, 5.5), WIDE, unison=1,
+      detune=ct(8), spread=AGED, vcf_kbd=1, vcf_freq=hz(500), vcf_res=q(0.7), vcf_mod=sweep(1.0), play="lead"),
+]

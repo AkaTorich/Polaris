@@ -1,5 +1,6 @@
 #include "plugin_processor.h"
 
+#include "engine/calibration.h"
 #include "ui/plugin_editor.h"
 
 namespace polaris
@@ -7,6 +8,9 @@ namespace polaris
     namespace
     {
         constexpr const char* kStateTag = "Polaris";
+        // The project's mark of the output level it was saved with (the buses' volts at full scale). A project
+        // without it was saved while a single voice came out 18 dB quieter (line::kBusVoltsBefore).
+        constexpr const char* kLevelMark = "busVolts";
     }
 
     juce::AudioProcessor::BusesProperties PolarisProcessor::buses()
@@ -367,6 +371,7 @@ namespace polaris
             xml->setAttribute ("presetPlace", where.place);
         }
         xml->setAttribute ("precision", precision.load());
+        xml->setAttribute (kLevelMark, line::kBusVoltsAtFullScale);
         xml->addChildElement (sequencer.toXml().release());
         copyXmlToBinary (*xml, destination);
     }
@@ -390,6 +395,13 @@ namespace polaris
             sequencer.fromXml (*arpXml);
             xml->removeChildElement (arpXml, true);
         }
+        // a project saved before the output level was raised: its VOLUME is turned down by as much, so it sounds
+        // as it was saved
+        if (! xml->hasAttribute (kLevelMark))
+            for (auto* param : xml->getChildWithTagNameIterator ("PARAM"))
+                if (param->getStringAttribute ("id") == paramId (kVolume))
+                    param->setAttribute ("value", (double) volumeFromBefore ((float) param->getDoubleAttribute ("value", 0.8)));
+        xml->removeAttribute (kLevelMark);
         if (xml->hasTagName (apvts.state.getType()))
             apvts.replaceState (juce::ValueTree::fromXml (*xml));
         stateVersion.fetch_add (1);

@@ -47,7 +47,7 @@ POLARIS_PARAM (LoudDecay,    "lenv_d",      0.0, 1.0, 0.5,   kKnob,   "Loudness 
 POLARIS_PARAM (LoudSustain,  "lenv_s",      0.0, 1.0, 1.0,   kKnob,   "Loudness Sustain",    "")
 POLARIS_PARAM (LoudRelease,  "lenv_r",      0.0, 1.0, 0.4,   kKnob,   "Loudness Release",    "")
 
-POLARIS_PARAM (Volume,       "volume",      0.0, 1.0, 0.8,   kKnob,   "Volume",              "")
+POLARIS_PARAM (Volume,       "volume",      0.0, 1.0, 0.35,  kKnob,   "Volume",              "")
 POLARIS_PARAM (MasterTune,   "master_tune", 0.0, 1.0, 0.5,   kKnob,   "Master Tune",         "")
 POLARIS_PARAM (Hold,         "hold",        0.0, 1.0, 0.0,   kSwitch, "Hold",                "Off|On")
 POLARIS_PARAM (Chord,        "chord",       0.0, 1.0, 0.0,   kSwitch, "Chord",               "Off|On")

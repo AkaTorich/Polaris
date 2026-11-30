@@ -42,7 +42,7 @@ namespace polaris
         float attack[2] { 0.0f, 0.0f }, decay[2] { 0.5f, 0.5f }, sustain[2] { 0.5f, 1.0f }, release[2] { 0.4f, 0.4f };
 
         // ---- MANUAL (not kept in programs)
-        float volume = 0.8f, masterTune = 0.5f;
+        float volume = 0.35f, masterTune = 0.5f;
         bool hold = false, chord = false;
 
         // ---- the levers' panel

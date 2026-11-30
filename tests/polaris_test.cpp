@@ -5,9 +5,13 @@
 //   PolarisTest --skin-template <folder>   the built-in look as a skin folder, as Export Skin writes it
 //   PolarisTest --profile                  what a block costs: a chord of eight, UNISON, the heavy settings, silence
 //   PolarisTest --render <wav>             a short line of chords of the Init sound, for listening
+//   PolarisTest --loudness <plan> <out>    how loud each program of a list plays on the engine (loudness.h)
+//   PolarisTest --levels <plan> <out>      the same for the factory programs as the plugin itself plays them
 // The checks: A 440, OSC 1 FREQUENCY's octave steps, PULSE WIDTH's 50 ... 5 %, the filter's low-pass, RESONANCE all
 // the way not singing by itself, the envelopes' and the LFO's ranges, eight voices taken in turn, UNISON on all the
 // cards, nothing computed in silence, the plugin and its window at three sizes.
+#include "loudness.h"
+
 #include "engine/cem3310.h"
 #include "engine/control_board.h"
 #include "engine/engine.h"
@@ -34,8 +38,9 @@ namespace
             ++failures;
     }
 
-    // Held notes rendered for `seconds` (the left output); the settings as given
-    std::vector<float> play (const Settings& settings, std::vector<int> notes, double seconds, double rate = 48000.0)
+    // Held notes rendered for `seconds` (the left output, and the right one where asked for); the settings as given
+    std::vector<float> play (const Settings& settings, std::vector<int> notes, double seconds, double rate = 48000.0,
+                             std::vector<float>* rightOut = nullptr)
     {
         Engine engine;
         engine.prepare (rate);
@@ -46,6 +51,8 @@ namespace
         const int total = (int) left.size();
         for (int start = 0; start < total; start += Engine::kMaxBlock)
             engine.render (left.data() + start, right.data() + start, std::min (Engine::kMaxBlock, total - start));
+        if (rightOut != nullptr)
+            *rightOut = right;
         return left;
     }
 
@@ -188,13 +195,45 @@ namespace
             check (engine.activeVoices() == 8, "a ninth key takes a card over (" + juce::String (engine.activeVoices()) + " sound)");
         }
         {
-            // UNISON: one key, every card: louder than one card
+            // UNISON: one key, every card: louder than one card. Both buses are taken together (the cards stand apart
+            // between LEFT and RIGHT) and the cards differ as the instrument's do, so they do not stand in one
+            // fixed phase to one another
             auto s = plainSaw();
-            const auto one = play (s, { 48 }, 0.5, rate);
+            s.spread = 2;
+            std::vector<float> oneRight, allRight;
+            const auto one = play (s, { 48 }, 3.0, rate, &oneRight);
             s.unison = true;
-            const auto all = play (s, { 48 }, 0.5, rate);
-            const double ratio = rms (all, all.size() / 2, all.size()) / std::max (1e-9, rms (one, one.size() / 2, one.size()));
+            const auto all = play (s, { 48 }, 3.0, rate, &allRight);
+            auto power = [] (const std::vector<float>& left, const std::vector<float>& right)
+            {
+                const double l = rms (left, left.size() / 3, left.size()), r = rms (right, right.size() / 3, right.size());
+                return l * l + r * r;
+            };
+            const double ratio = std::sqrt (power (all, allRight) / std::max (1e-18, power (one, oneRight)));
             check (ratio > 2.0, "UNISON sounds every card on one key (" + juce::String (ratio, 2) + " times one card)");
+        }
+        {
+            // UNISON switched off again: a chord struck at once finds every card. (The handler reads how many voices
+            // it has only while one sounds: it still knew of UNISON's one, and the chord's keys took it from one
+            // another.)
+            Engine engine;
+            engine.prepare (rate);
+            auto s = plainSaw();
+            s.unison = true;
+            engine.setSettings (s);
+            std::vector<float> left ((size_t) Engine::kMaxBlock), right ((size_t) Engine::kMaxBlock);
+            engine.noteOn (60, 1.0f, 0);
+            for (int i = 0; i < 20; ++i)
+                engine.render (left.data(), right.data(), Engine::kMaxBlock);
+            engine.noteOff (60, 0);
+            for (int i = 0; i < 20000 && ! engine.silent(); ++i)
+                engine.render (left.data(), right.data(), Engine::kMaxBlock);
+            s.unison = false;
+            engine.setSettings (s);
+            for (const int key : { 48, 55, 60, 64, 67 })
+                engine.noteOn (key, 1.0f, 0);
+            engine.render (left.data(), right.data(), Engine::kMaxBlock);
+            check (engine.activeVoices() == 5, "a chord of five right after UNISON takes five cards (" + juce::String (engine.activeVoices()) + ")");
         }
         {
             // a released note dies, and then nothing is computed
@@ -226,8 +265,36 @@ namespace
 
         // the memory (Code\Libraries\PresetMenu): the factory bank the plugin carries is there
         auto& memory = processor.memory();
-        check (memory.numBanks() >= 1 && memory.size() >= 128,
+        check (memory.numBanks() >= 11 && memory.size() >= 512,
                "the memory: " + juce::String (memory.numBanks()) + " banks, " + juce::String (memory.size()) + " presets");
+        {
+            // a project saved before the output level was raised sounds as it was saved: its VOLUME is turned down
+            const float before = 0.8f, now = volumeFromBefore (before);
+            const double was = (cal::kDacTop * before - parts::kVbe) / line::kBusVoltsBefore;
+            const double is = (cal::kDacTop * now - parts::kVbe) / line::kBusVoltsAtFullScale;
+            check (std::abs (was - is) < 1.0e-6, "an older project's VOLUME " + juce::String (before, 2) + " is read as "
+                                                     + juce::String (now, 3) + ": as loud as it was");
+
+            // ... and by the plugin itself: its own project with the level's mark taken out, as 0.1.1 wrote it
+            PolarisProcessor writer;
+            setParam (writer.state(), kVolume, before);
+            juce::MemoryBlock saved, unmarked;
+            writer.getStateInformation (saved);
+            auto xml = juce::AudioProcessor::getXmlFromBinary (saved.getData(), (int) saved.getSize());
+            const bool marked = xml != nullptr && xml->hasAttribute ("busVolts");
+            if (xml != nullptr)
+            {
+                xml->removeAttribute ("busVolts");
+                juce::AudioProcessor::copyXmlToBinary (*xml, unmarked);
+            }
+            PolarisProcessor older, same;
+            older.setStateInformation (unmarked.getData(), (int) unmarked.getSize());
+            same.setStateInformation (saved.getData(), (int) saved.getSize());
+            const float read = older.state().getRawParameterValue (paramId (kVolume))->load();
+            const float kept = same.state().getRawParameterValue (paramId (kVolume))->load();
+            check (marked && std::abs (read - now) < 1.0e-4f && std::abs (kept - before) < 1.0e-4f,
+                   "the plugin reads an older project's VOLUME as " + juce::String (read, 3) + ", its own as " + juce::String (kept, 2));
+        }
 
         std::unique_ptr<juce::AudioProcessorEditor> editor (processor.createEditor());
         auto save = [&] (const juce::Image& snapshot, const juce::String& name)
@@ -370,6 +437,12 @@ int main (int argc, char* argv[])
         return profile();
     if (args[0] == "--render" && args.size() > 1)
         return render (juce::File::getCurrentWorkingDirectory().getChildFile (args[1]));
+    if ((args[0] == "--loudness" || args[0] == "--levels") && args.size() > 2)
+    {
+        const auto here = juce::File::getCurrentWorkingDirectory();
+        return args[0] == "--loudness" ? loudness::measurePlan (here.getChildFile (args[1]), here.getChildFile (args[2]))
+                                       : loudness::measureFactory (here.getChildFile (args[1]), here.getChildFile (args[2]));
+    }
     if (args[0] == "--window" && args.size() > 1)
     {
         windowChecks (juce::File::getCurrentWorkingDirectory().getChildFile (args[1]));

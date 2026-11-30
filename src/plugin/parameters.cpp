@@ -1,6 +1,7 @@
 #include "parameters.h"
 
 #include "engine/calibration.h"
+#include "engine/parts.h"
 
 namespace polaris
 {
@@ -87,6 +88,16 @@ namespace polaris
         return layout;
     }
 
+    float volumeFromBefore (float knob)
+    {
+        // the output VCAs' bias is the knob's voltage above a junction (engine.cpp): the same sound needs that
+        // bias smaller by as much as the full scale is
+        const double above = cal::kDacTop * knob - parts::kVbe;
+        if (above <= 0.0)
+            return knob;
+        return (float) ((above * line::kBusVoltsAtFullScale / line::kBusVoltsBefore + parts::kVbe) / cal::kDacTop);
+    }
+
     void setParam (juce::AudioProcessorValueTreeState& state, int param, float value)
     {
         if (auto* p = state.getParameter (paramId (param)))
@@ -103,56 +114,71 @@ namespace polaris
             raw_[(size_t) i] = state.getRawParameterValue (paramId (i));
     }
 
+    namespace
+    {
+        // The engine's settings from the parameters' values, wherever they are read from
+        template <typename Get>
+        Settings settingsFrom (Get get)
+        {
+            auto position = [&] (int param) { return juce::roundToInt (get (param)); };
+            auto on = [&] (int param) { return position (param) > 0; };
+            Settings s;
+            s.portamento = get (kPortamento);
+            s.unison = on (kUnison);
+            s.detune = get (kDetune);
+            s.lfoRate = get (kLfoRate);
+            s.lfoWave = position (kLfoWave);
+            s.fmDepth = get (kFmDepth);
+            s.fmOsc1 = on (kFmOsc1);
+            s.fmOsc2 = on (kFmOsc2);
+            s.fmFilter = on (kFmFilter);
+            s.pwmDepth = get (kPwmDepth);
+            s.pwmOsc1 = on (kPwmOsc1);
+            s.pwmOsc2 = on (kPwmOsc2);
+            s.osc1Freq = get (kOsc1Freq);
+            s.osc1Wave = position (kOsc1Wave);
+            s.pulseWidth = get (kPulseWidth);
+            s.xmod = on (kXMod);
+            s.sync = on (kSync);
+            s.osc2Freq = get (kOsc2Freq);
+            s.osc2Wave = position (kOsc2Wave);
+            s.filterFreq = get (kFilterFreq);
+            s.resonance = get (kResonance);
+            s.filterMod = get (kFilterMod);
+            s.osc1On = on (kOsc1On);
+            s.osc2Level = position (kOsc2Level);
+            s.noiseLevel = position (kNoiseLevel);
+            s.kbd = on (kKbd);
+            s.attack[0] = get (kFilterAttack);
+            s.decay[0] = get (kFilterDecay);
+            s.sustain[0] = get (kFilterSustain);
+            s.release[0] = get (kFilterRelease);
+            s.attack[1] = get (kLoudAttack);
+            s.decay[1] = get (kLoudDecay);
+            s.sustain[1] = get (kLoudSustain);
+            s.release[1] = get (kLoudRelease);
+            s.volume = get (kVolume);
+            s.masterTune = get (kMasterTune);
+            s.hold = on (kHold);
+            s.chord = on (kChord);
+            s.bendBroad = on (kBendRange);
+            s.bendOsc2Only = on (kBendOsc2);
+            s.transpose = position (kTranspose);
+            s.voices = 4 + 2 * juce::jlimit (0, 2, position (kVoices));
+            s.spread = position (kSpread);
+            for (int k = 0; k < kMaxCards; ++k)
+                s.pan[k] = get (kPan1 + k);
+            return s;
+        }
+    }
+
+    Settings settingsOf (const SoundValues& values)
+    {
+        return settingsFrom ([&values] (int param) { return values[(size_t) param]; });
+    }
+
     Settings ParamReader::settings() const
     {
-        auto position = [this] (int param) { return juce::roundToInt (get (param)); };
-        auto on = [&] (int param) { return position (param) > 0; };
-        Settings s;
-        s.portamento = get (kPortamento);
-        s.unison = on (kUnison);
-        s.detune = get (kDetune);
-        s.lfoRate = get (kLfoRate);
-        s.lfoWave = position (kLfoWave);
-        s.fmDepth = get (kFmDepth);
-        s.fmOsc1 = on (kFmOsc1);
-        s.fmOsc2 = on (kFmOsc2);
-        s.fmFilter = on (kFmFilter);
-        s.pwmDepth = get (kPwmDepth);
-        s.pwmOsc1 = on (kPwmOsc1);
-        s.pwmOsc2 = on (kPwmOsc2);
-        s.osc1Freq = get (kOsc1Freq);
-        s.osc1Wave = position (kOsc1Wave);
-        s.pulseWidth = get (kPulseWidth);
-        s.xmod = on (kXMod);
-        s.sync = on (kSync);
-        s.osc2Freq = get (kOsc2Freq);
-        s.osc2Wave = position (kOsc2Wave);
-        s.filterFreq = get (kFilterFreq);
-        s.resonance = get (kResonance);
-        s.filterMod = get (kFilterMod);
-        s.osc1On = on (kOsc1On);
-        s.osc2Level = position (kOsc2Level);
-        s.noiseLevel = position (kNoiseLevel);
-        s.kbd = on (kKbd);
-        s.attack[0] = get (kFilterAttack);
-        s.decay[0] = get (kFilterDecay);
-        s.sustain[0] = get (kFilterSustain);
-        s.release[0] = get (kFilterRelease);
-        s.attack[1] = get (kLoudAttack);
-        s.decay[1] = get (kLoudDecay);
-        s.sustain[1] = get (kLoudSustain);
-        s.release[1] = get (kLoudRelease);
-        s.volume = get (kVolume);
-        s.masterTune = get (kMasterTune);
-        s.hold = on (kHold);
-        s.chord = on (kChord);
-        s.bendBroad = on (kBendRange);
-        s.bendOsc2Only = on (kBendOsc2);
-        s.transpose = position (kTranspose);
-        s.voices = 4 + 2 * juce::jlimit (0, 2, position (kVoices));
-        s.spread = position (kSpread);
-        for (int k = 0; k < kMaxCards; ++k)
-            s.pan[k] = get (kPan1 + k);
-        return s;
+        return settingsFrom ([this] (int param) { return get (param); });
     }
 }

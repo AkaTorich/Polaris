@@ -45,10 +45,16 @@ namespace polaris
 
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
 
+    // VOLUME's knob that sounds now as `knob` did while the buses' full scale was line::kBusVoltsBefore
+    float volumeFromBefore (float knob);
+
     // Sets a parameter from the window, as one gesture
     void setParam (juce::AudioProcessorValueTreeState& state, int param, float value);
 
     using SoundValues = std::array<float, kNumSoundParams>;
+
+    // The engine's settings for a sound's values, as the audio thread makes them of the host's parameters
+    Settings settingsOf (const SoundValues& values);
 
     // The audio thread's view of the parameters: the atomics are looked up once
     class ParamReader

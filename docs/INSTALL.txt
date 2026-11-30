@@ -13,8 +13,8 @@ This folder holds two things: Plugin (the instrument) and Polaris (its presets).
    Linux:   copy Plugin/Polaris.vst3 to ~/.vst3 (Plugin/Polaris is the standalone program)
 
 2. The presets
-   The nine factory banks, 128 programs, one bank a kind of sound (Brass, Strings, Pads, Keys, Plucks, Leads, Bass, FX,
-   Psytrance), are built into the plugin: at its first start it writes them to Documents/Polaris/Banks. The folder
+   The eleven factory banks, 512 programs, one bank a kind of sound (Brass, Strings, Pads, Keys, Plucks, Leads, Bass,
+   FX, Psytrance, Organs, Bells), all of them equally loud, are built into the plugin: at its first start it writes them to Documents/Polaris/Banks. The folder
    Polaris here holds the same banks as files, to have them at hand, and the skin OBX_Studio: copy its Skins folder to
    Documents/Polaris/Skins and choose it in the display's menu (Skin). WRITE and Save Preset As store your sounds in Documents/Polaris/Banks/User.polarisbank; skins go to
    Documents/Polaris/Skins (the display's menu: Skin, Export Skin).
