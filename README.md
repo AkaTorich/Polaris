@@ -14,7 +14,7 @@ generators) from Wanderer and Corpuscular; all are GPL v3, so Polaris is free so
 whoever is given the plugin may ask for its source. The ARP tab, the memory of presets with its PRESETS tab and the
 look made of pictures are shared by the synths of the line (Lyserginum, Wanderer, Expanse, Polaris).
 
-Version 0.1.0. Author: AkaTorich, 2026.
+Version 0.1.1. Author: AkaTorich, 2026.
 
 ## The panel
 
@@ -23,7 +23,7 @@ panel's whole height, OSCILLATORS, FILTER and ENVELOPES beside them with the lon
 the levers' dark plate at the lower left (the instrument has it beside its keyboard). Black knobs with a white line,
 square black buttons with a red lamp in them.
 
-- **MANUAL** (not kept in programs): VOLUME; AUTO tunes every oscillator again (the output is off for a moment);
+- **MANUAL**: VOLUME; AUTO tunes every oscillator again (the output is off for a moment);
   HOLD keeps the notes played until it is pressed again; CHORD keeps the chord that HOLD holds and plays it from one
   key, moved by as far as the key is above the keyboard's lowest C (MIDI 36), as the owner's manual has it; HOLD
   leaves CHORD. MASTER TUNE: a semitone either way, in tune in its middle.
@@ -66,7 +66,9 @@ wheel, double click for its rest position.
 - **The PRESETS tab:** the memory. Down the left the factory banks, one a kind of sound (Brass, Strings, Pads, Keys,
   Plucks, Leads, Bass, FX, Psytrance), and your own; a click loads a place, a right click stores the panel's sound
   there or takes the place out. Under them: a new bank, banks and single presets as files, the panel stored as a new
-  place, the plain sound, the factory sounds back. A preset keeps the ARP tab's pattern with the sound. Its messages
+  place, the plain sound, the factory sounds back. A preset keeps everything that makes the sound and what is played -
+  every control, the voice cards, their pans and spread, the tuning, the levers' panel, and the ARP tab whole with its
+  ON and LATCH (all but HOLD and CHORD) - so a bank or a preset file handed to someone plays the same. Its messages
   show at the right end of the tab strip.
 - **The voice cards differ** as a real instrument's do: every card has its own spread of parts (drawn from its
   number, the same every time): tuning left after AUTO, pulse width, filter frequency and resonance, envelope times,

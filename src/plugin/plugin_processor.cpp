@@ -175,8 +175,10 @@ namespace polaris
 
     void PolarisProcessor::setSound (const SoundValues& values)
     {
+        // HOLD and CHORD stay as the hands left them
         for (int i = 0; i < kNumSoundParams; ++i)
-            setParam (apvts, i, values[(size_t) i]);
+            if (storedInPreset (i))
+                setParam (apvts, i, values[(size_t) i]);
     }
 
     Preset PolarisProcessor::panelSound() const
@@ -192,12 +194,10 @@ namespace polaris
     {
         setSound (soundOf (preset));
         soundName = preset.name;
-        // the ARP tab's pattern that goes with the sound; ON and LATCH stay as they are (the preset has none)
+        // the ARP tab whole, as the preset keeps it (a preset without it leaves the tab as it is)
         if (preset.extra.isNotEmpty())
             if (auto arp = juce::parseXML (preset.extra))
             {
-                arp->removeAttribute ("enabled");
-                arp->removeAttribute ("latch");
                 sequencer.fromXml (*arp);
                 stateVersion.fetch_add (1);
             }

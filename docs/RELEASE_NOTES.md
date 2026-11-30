@@ -12,4 +12,8 @@ Windows, macOS (also an Audio Unit) and Linux.
 - The ARP tab with the Melody Atoms generators and a piano roll; the PRESETS tab.
 - A look made of pictures: the skin OBX_Studio comes with it; Export Skin writes a template to draw a skin from.
 
+New in 0.1.1: a preset keeps everything that makes the sound and what is played - every control, the voice cards,
+their pans and spread, the tuning, the levers' panel and the ARP tab whole with its ON and LATCH (all but HOLD and
+CHORD) - so a bank or a preset file handed to someone plays the same.
+
 Install: see INSTALL.txt in the package.

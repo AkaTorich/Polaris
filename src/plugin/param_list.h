@@ -4,9 +4,10 @@
 //   POLARIS_PARAM(Name, "id", minimum, maximum, default, kind, "Name shown", "choices|for|a|switch")
 // kinds: kKnob (0 ... 1 of a rotation), kSwitch (positions), kNumber (a plain number).
 // The first group is the instrument's program, in the order its owner's manual lists the panel's sections (CONTROL,
-// MODULATION, OSCILLATORS, FILTER, ENVELOPES): a preset holds exactly these. From Volume on is what the instrument
-// does not store in a program: the MANUAL section, the levers' panel beside the keyboard, and what the display's
-// menu sets (how many voice cards, how far they differ, every card's PAN, as the trimmers inside the instrument).
+// MODULATION, OSCILLATORS, FILTER, ENVELOPES). From Volume on is what the instrument did not store in a program: the
+// MANUAL section, the levers' panel beside the keyboard, and what the display's menu sets (how many voice cards, how
+// far they differ, every card's PAN, as the trimmers inside the instrument). A preset here keeps all of them, but HOLD
+// and CHORD (storedInPreset, parameters.h), so a preset handed on sounds the same.
 // OSC 1 FREQUENCY and OSC 2 FREQUENCY are knobs the engine reads in steps (octaves, half steps), as the instrument's
 // processor does.
 // The Init sound: OSC 1 and OSC 2 sawtooths in unison through the filter, opened by the filter envelope.

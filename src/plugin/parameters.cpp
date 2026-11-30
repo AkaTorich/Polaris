@@ -19,6 +19,8 @@ namespace polaris
         }
     }
 
+    bool storedInPreset (int param)             { return param != kHold && param != kChord; }
+
     int osc1Step (float knob)                   { return juce::jlimit (0, cal::kOsc1Steps - 1, (int) std::floor (knob * (float) cal::kOsc1Steps)); }
     int osc2Step (float knob)                   { return juce::jlimit (0, cal::kOsc2Steps - 1, (int) std::floor (knob * (float) cal::kOsc2Steps)); }
 

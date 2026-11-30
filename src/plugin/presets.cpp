@@ -36,10 +36,7 @@ namespace polaris
 
     juce::String arpForPreset (const juce::XmlElement& arp)
     {
-        juce::XmlElement kept (arp);
-        kept.removeAttribute ("enabled");
-        kept.removeAttribute ("latch");
-        return kept.toString (juce::XmlElement::TextFormat().singleLine().withoutHeader());
+        return arp.toString (juce::XmlElement::TextFormat().singleLine().withoutHeader());
     }
 
     presetmenu::Format memoryFormat()
@@ -51,7 +48,11 @@ namespace polaris
         format.initName = "Init";
         format.extraTag = arpeggiator::ArpSequencer::kXmlTag;
         for (int i = 0; i < kNumSoundParams; ++i)
-            format.params.push_back ({ info (i).id, info (i).minimum, info (i).maximum, info (i).initial });
+        {
+            presetmenu::Param param { info (i).id, info (i).minimum, info (i).maximum, info (i).initial };
+            param.stored = storedInPreset (i);
+            format.params.push_back (param);
+        }
         return format;
     }
 

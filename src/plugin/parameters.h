@@ -17,8 +17,12 @@ namespace polaris
        #include "param_list.h"
        #undef POLARIS_PARAM
         kNumParams,
-        kNumSoundParams = kVolume               // the program: a preset holds the parameters before Volume
+        kNumSoundParams = kNumParams            // what a preset holds: every parameter but those storedInPreset leaves out
     };
+
+    // Whether a preset keeps the parameter: everything that makes the sound and what is played - the program, the
+    // voice cards, their pans, the tuning, the levers' panel - but not HOLD and CHORD, the hands' own switches
+    bool storedInPreset (int param);
 
     // OSC 1 FREQUENCY's octave step (0 ... 3) and OSC 2 FREQUENCY's half step (0 ... 60) for a knob's value
     int osc1Step (float knob);
