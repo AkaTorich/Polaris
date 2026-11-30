@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PolarisBank name="FX">
+  <Preset name="Wind">
+    <p id="lfo_rate" v="0.25"/>
+    <p id="fm_depth" v="0.35"/>
+    <p id="fm_filter" v="1"/>
+    <p id="vcf_freq" v="0.5"/>
+    <p id="vcf_res" v="0.85"/>
+    <p id="vcf_mod" v="0"/>
+    <p id="vcf_osc1" v="0"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_noise" v="2"/>
+    <p id="lenv_a" v="0.7"/>
+    <p id="lenv_d" v="0.7"/>
+    <p id="lenv_r" v="0.85"/>
+  </Preset>
+  <Preset name="Surf">
+    <p id="lfo_rate" v="0.15"/>
+    <p id="fm_depth" v="0.5"/>
+    <p id="fm_filter" v="1"/>
+    <p id="vcf_freq" v="0.45"/>
+    <p id="vcf_res" v="0.3"/>
+    <p id="vcf_mod" v="0"/>
+    <p id="vcf_osc1" v="0"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_noise" v="2"/>
+    <p id="lenv_a" v="0.5"/>
+    <p id="lenv_d" v="0.7"/>
+    <p id="lenv_r" v="0.8"/>
+  </Preset>
+  <Preset name="Thunder">
+    <p id="osc1_freq" v="0.125"/>
+    <p id="osc1_wave" v="1"/>
+    <p id="vcf_freq" v="0.25"/>
+    <p id="vcf_res" v="0.4"/>
+    <p id="vcf_mod" v="0.6"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_noise" v="2"/>
+    <p id="fenv_d" v="0.9"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.9"/>
+    <p id="lenv_d" v="0.9"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.9"/>
+  </Preset>
+  <Preset name="Computer">
+    <p id="lfo_rate" v="0.9"/>
+    <p id="lfo_wave" v="2"/>
+    <p id="fm_depth" v="0.7"/>
+    <p id="fm_osc1" v="1"/>
+    <p id="fm_osc2" v="1"/>
+    <p id="osc1_wave" v="1"/>
+    <p id="osc2_freq" v="0.3197"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_freq" v="0.6"/>
+    <p id="vcf_res" v="0.3"/>
+    <p id="vcf_mod" v="0.2"/>
+    <p id="lenv_d" v="0.6"/>
+  </Preset>
+  <Preset name="UFO">
+    <p id="lfo_rate" v="0.75"/>
+    <p id="fm_depth" v="0.6"/>
+    <p id="fm_osc1" v="1"/>
+    <p id="fm_osc2" v="1"/>
+    <p id="xmod" v="1"/>
+    <p id="osc2_freq" v="0.3197"/>
+    <p id="vcf_freq" v="0.6"/>
+    <p id="vcf_res" v="0.5"/>
+    <p id="vcf_mod" v="0.2"/>
+    <p id="lenv_a" v="0.3"/>
+    <p id="lenv_d" v="0.6"/>
+    <p id="lenv_r" v="0.6"/>
+  </Preset>
+  <Preset name="Steam">
+    <p id="vcf_freq" v="0.8"/>
+    <p id="vcf_res" v="0.3"/>
+    <p id="vcf_mod" v="0"/>
+    <p id="vcf_osc1" v="0"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_noise" v="2"/>
+    <p id="lenv_a" v="0.2"/>
+    <p id="lenv_d" v="0.7"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.6"/>
+  </Preset>
+  <Preset name="Bubbles">
+    <p id="lfo_rate" v="0.85"/>
+    <p id="lfo_wave" v="2"/>
+    <p id="fm_depth" v="0.5"/>
+    <p id="fm_filter" v="1"/>
+    <p id="osc1_wave" v="1"/>
+    <p id="vcf_freq" v="0.45"/>
+    <p id="vcf_res" v="0.9"/>
+    <p id="vcf_mod" v="0"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="lenv_d" v="0.6"/>
+    <p id="lenv_r" v="0.45"/>
+  </Preset>
+  <Preset name="Space Station">
+    <p id="lfo_rate" v="0.3"/>
+    <p id="fm_depth" v="0.5"/>
+    <p id="fm_osc2" v="1"/>
+    <p id="xmod" v="1"/>
+    <p id="sync" v="1"/>
+    <p id="osc2_freq" v="0.7131"/>
+    <p id="vcf_freq" v="0.5"/>
+    <p id="vcf_res" v="0.6"/>
+    <p id="vcf_mod" v="0.3"/>
+    <p id="vcf_noise" v="1"/>
+    <p id="fenv_a" v="0.8"/>
+    <p id="fenv_d" v="0.85"/>
+    <p id="fenv_s" v="0.6"/>
+    <p id="fenv_r" v="0.85"/>
+    <p id="lenv_a" v="0.75"/>
+    <p id="lenv_d" v="0.75"/>
+    <p id="lenv_r" v="0.85"/>
+  </Preset>
+  <Preset name="Ring Metal">
+    <p id="xmod" v="1"/>
+    <p id="sync" v="1"/>
+    <p id="osc2_freq" v="0.4836"/>
+    <p id="vcf_freq" v="0.6"/>
+    <p id="vcf_res" v="0.3"/>
+    <p id="vcf_mod" v="0.3"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="fenv_d" v="0.6"/>
+    <p id="fenv_s" v="0.3"/>
+    <p id="fenv_r" v="0.6"/>
+    <p id="lenv_d" v="0.65"/>
+    <p id="lenv_s" v="0.6"/>
+    <p id="lenv_r" v="0.6"/>
+  </Preset>
+</PolarisBank>

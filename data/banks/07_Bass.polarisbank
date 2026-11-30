@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PolarisBank name="Bass">
+  <Preset name="Polar Bass">
+    <p id="detune" v="0.5595"/>
+    <p id="osc1_freq" v="0.125"/>
+    <p id="osc2_freq" v="0.0082"/>
+    <p id="vcf_freq" v="0.35"/>
+    <p id="vcf_res" v="0.45"/>
+    <p id="vcf_mod" v="0.42"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.48"/>
+    <p id="fenv_s" v="0.2"/>
+    <p id="lenv_d" v="0.6"/>
+    <p id="lenv_s" v="0.8"/>
+    <p id="lenv_r" v="0.35"/>
+  </Preset>
+  <Preset name="Deep Bass">
+    <p id="osc1_freq" v="0.125"/>
+    <p id="osc1_wave" v="1"/>
+    <p id="vcf_freq" v="0.28"/>
+    <p id="vcf_res" v="0.2"/>
+    <p id="vcf_mod" v="0.3"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.5"/>
+    <p id="fenv_s" v="0.3"/>
+    <p id="lenv_d" v="0.6"/>
+  </Preset>
+  <Preset name="Funk Bass">
+    <p id="osc1_freq" v="0.125"/>
+    <p id="osc2_freq" v="0.2049"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_freq" v="0.33"/>
+    <p id="vcf_res" v="0.7"/>
+    <p id="vcf_mod" v="0.5"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="fenv_d" v="0.42"/>
+    <p id="fenv_s" v="0.05"/>
+    <p id="lenv_s" v="0.6"/>
+    <p id="lenv_r" v="0.35"/>
+  </Preset>
+  <Preset name="Unison Bass">
+    <p id="unison" v="1"/>
+    <p id="detune" v="0.5744"/>
+    <p id="osc1_freq" v="0.125"/>
+    <p id="osc2_freq" v="0.0082"/>
+    <p id="vcf_freq" v="0.32"/>
+    <p id="vcf_res" v="0.5"/>
+    <p id="fenv_s" v="0.15"/>
+    <p id="lenv_d" v="0.6"/>
+    <p id="lenv_s" v="0.9"/>
+    <p id="lenv_r" v="0.35"/>
+  </Preset>
+  <Preset name="Sync Bass">
+    <p id="osc1_freq" v="0.125"/>
+    <p id="sync" v="1"/>
+    <p id="osc2_freq" v="0.123"/>
+    <p id="vcf_freq" v="0.4"/>
+    <p id="vcf_res" v="0.4"/>
+    <p id="vcf_mod" v="0.4"/>
+    <p id="fenv_s" v="0.2"/>
+    <p id="lenv_d" v="0.55"/>
+    <p id="lenv_s" v="0.8"/>
+    <p id="lenv_r" v="0.35"/>
+  </Preset>
+  <Preset name="Pluck Bass">
+    <p id="osc1_freq" v="0.125"/>
+    <p id="vcf_freq" v="0.3"/>
+    <p id="vcf_res" v="0.75"/>
+    <p id="vcf_mod" v="0.55"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.38"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.35"/>
+    <p id="lenv_s" v="0.3"/>
+    <p id="lenv_r" v="0.35"/>
+  </Preset>
+  <Preset name="Wobble Bass">
+    <p id="detune" v="0.5893"/>
+    <p id="fm_depth" v="0.35"/>
+    <p id="fm_filter" v="1"/>
+    <p id="osc1_freq" v="0.125"/>
+    <p id="osc2_freq" v="0.0082"/>
+    <p id="vcf_freq" v="0.3"/>
+    <p id="vcf_res" v="0.65"/>
+    <p id="vcf_mod" v="0.2"/>
+    <p id="lenv_d" v="0.6"/>
+    <p id="lenv_r" v="0.35"/>
+  </Preset>
+  <Preset name="Sub Pulse">
+    <p id="osc1_freq" v="0.125"/>
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.5"/>
+    <p id="osc2_freq" v="0.0082"/>
+    <p id="vcf_freq" v="0.33"/>
+    <p id="vcf_res" v="0.3"/>
+    <p id="vcf_mod" v="0.35"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="fenv_d" v="0.5"/>
+    <p id="fenv_s" v="0.3"/>
+    <p id="lenv_d" v="0.6"/>
+  </Preset>
+  <Preset name="X-Mod Growl">
+    <p id="xmod" v="1"/>
+    <p id="osc2_freq" v="0.123"/>
+    <p id="vcf_freq" v="0.45"/>
+    <p id="vcf_res" v="0.55"/>
+    <p id="fenv_d" v="0.5"/>
+    <p id="fenv_s" v="0.3"/>
+    <p id="fenv_r" v="0.45"/>
+    <p id="lenv_d" v="0.6"/>
+    <p id="lenv_s" v="0.9"/>
+  </Preset>
+  <Preset name="Unison Sub">
+    <p id="unison" v="1"/>
+    <p id="osc1_freq" v="0.125"/>
+    <p id="osc2_freq" v="0.0082"/>
+    <p id="vcf_freq" v="0.3"/>
+    <p id="vcf_res" v="0.4"/>
+    <p id="vcf_mod" v="0.4"/>
+    <p id="fenv_d" v="0.5"/>
+    <p id="fenv_s" v="0.3"/>
+    <p id="lenv_d" v="0.6"/>
+  </Preset>
+</PolarisBank>

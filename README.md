@@ -63,16 +63,17 @@ wheel, double click for its rest position.
 - **The ARP tab:** an arpeggiator in front of the synth, with the Melody Atoms melody generators and a piano roll.
   With ON lit a held key is the tonic and the pattern plays from it; patterns are saved and loaded as files, and a
   pattern can be dragged out to the DAW as a MIDI clip or dropped in from it.
-- **The PRESETS tab:** the memory. Down the left the banks (the factory bank stands whole, its 128 programs on two
-  pages of 64); a click loads a place, a right click stores the panel's sound there or takes the place out. Under them:
-  a new bank, banks and single presets as files, the panel stored as a new place, the plain sound, the factory sounds
-  back. A preset keeps the ARP tab's pattern with the sound. Its messages show at the right end of the tab strip.
+- **The PRESETS tab:** the memory. Down the left the factory banks, one a kind of sound (Brass, Strings, Pads, Keys,
+  Plucks, Leads, Bass, FX, Psytrance), and your own; a click loads a place, a right click stores the panel's sound
+  there or takes the place out. Under them: a new bank, banks and single presets as files, the panel stored as a new
+  place, the plain sound, the factory sounds back. A preset keeps the ARP tab's pattern with the sound. Its messages
+  show at the right end of the tab strip.
 - **The voice cards differ** as a real instrument's do: every card has its own spread of parts (drawn from its
   number, the same every time): tuning left after AUTO, pulse width, filter frequency and resonance, envelope times,
   VCA gain; and its oscillators slowly drift. AUTO tunes them again. Off makes them alike.
-- **The factory bank:** 128 programs on four pages of 32 (GROUP A ... D, PROGRAM 1 ... 8): brass, strings, pads, keys,
-  leads, basses, sync and X-MOD sounds, unison, psytrance basses, leads, atmospheres and effects, plucks; every one set
-  by hand.
+- **The factory banks:** 128 programs in nine banks, one a kind of sound - Brass, Strings, Pads, Keys, Plucks, Leads,
+  Bass, FX and Psytrance (its basses, leads, atmospheres and effects) - each bank a page of the programmer (GROUP A ...
+  D, PROGRAM 1 ... 8); every program set by hand.
 
 ## A look made of pictures (skins)
 
@@ -101,6 +102,7 @@ The release holds the plugin for Windows, macOS and Linux and the standalone app
    is not signed: open it the first time with a right click and Open, or allow it in the system's security settings).
    The standalone app runs from anywhere.
 2. Rescan the plugins in the DAW and load Polaris as an instrument.
-3. The factory bank is built into the plugin: at its first start Polaris writes it, as a bank file, into a Polaris
+3. The factory banks are built into the plugin: at its first start Polaris writes them, as bank files, into a Polaris
    folder in your Documents. Your banks, saved arps and skins are kept there too; WRITE and Save Preset As store into
-   the User bank.
+   the User bank. The release also holds the skin OBX_Studio: put it among the skins there and choose it in the menu's
+   Skin.

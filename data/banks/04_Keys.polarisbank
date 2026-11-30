@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PolarisBank name="Keys">
+  <Preset name="Poly Stab">
+    <p id="detune" v="0.6042"/>
+    <p id="vcf_freq" v="0.42"/>
+    <p id="vcf_res" v="0.35"/>
+    <p id="vcf_mod" v="0.55"/>
+    <p id="fenv_d" v="0.5"/>
+    <p id="fenv_s" v="0.2"/>
+    <p id="fenv_r" v="0.45"/>
+    <p id="lenv_d" v="0.55"/>
+    <p id="lenv_s" v="0.25"/>
+    <p id="lenv_r" v="0.45"/>
+  </Preset>
+  <Preset name="Funk Clav">
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.7"/>
+    <p id="vcf_freq" v="0.45"/>
+    <p id="vcf_res" v="0.6"/>
+    <p id="vcf_mod" v="0.55"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.38"/>
+    <p id="fenv_s" v="0"/>
+    <p id="lenv_d" v="0.45"/>
+    <p id="lenv_s" v="0"/>
+  </Preset>
+  <Preset name="Electric Piano">
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.4"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_freq" v="0.5"/>
+    <p id="vcf_res" v="0.1"/>
+    <p id="vcf_mod" v="0.35"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="vcf_kbd" v="1"/>
+    <p id="fenv_d" v="0.62"/>
+    <p id="fenv_s" v="0.1"/>
+    <p id="fenv_r" v="0.55"/>
+    <p id="lenv_d" v="0.7"/>
+    <p id="lenv_s" v="0.15"/>
+    <p id="lenv_r" v="0.55"/>
+  </Preset>
+  <Preset name="Organ">
+    <p id="osc1_wave" v="1"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_freq" v="0.62"/>
+    <p id="vcf_mod" v="0"/>
+    <p id="lenv_r" v="0.35"/>
+  </Preset>
+  <Preset name="Sync Keys">
+    <p id="sync" v="1"/>
+    <p id="osc2_freq" v="0.4836"/>
+    <p id="vcf_freq" v="0.6"/>
+    <p id="vcf_res" v="0.2"/>
+    <p id="vcf_mod" v="0.3"/>
+    <p id="vcf_osc1" v="0"/>
+    <p id="fenv_d" v="0.55"/>
+    <p id="fenv_s" v="0.2"/>
+    <p id="fenv_r" v="0.5"/>
+    <p id="lenv_d" v="0.6"/>
+    <p id="lenv_s" v="0.4"/>
+    <p id="lenv_r" v="0.5"/>
+  </Preset>
+  <Preset name="Harpsi">
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.85"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="vcf_freq" v="0.65"/>
+    <p id="vcf_res" v="0.3"/>
+    <p id="vcf_mod" v="0.3"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="fenv_d" v="0.55"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.5"/>
+    <p id="lenv_d" v="0.62"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.5"/>
+  </Preset>
+  <Preset name="Mallet">
+    <p id="xmod" v="1"/>
+    <p id="osc2_freq" v="0.5164"/>
+    <p id="vcf_res" v="0.2"/>
+    <p id="vcf_mod" v="0.3"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.45"/>
+    <p id="lenv_d" v="0.58"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.55"/>
+  </Preset>
+  <Preset name="Bell Tower">
+    <p id="osc1_wave" v="1"/>
+    <p id="xmod" v="1"/>
+    <p id="osc2_freq" v="0.7131"/>
+    <p id="vcf_freq" v="0.75"/>
+    <p id="vcf_res" v="0.1"/>
+    <p id="vcf_mod" v="0.15"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="fenv_d" v="0.7"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.75"/>
+    <p id="lenv_d" v="0.78"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.78"/>
+  </Preset>
+  <Preset name="X-Mod Bell">
+    <p id="xmod" v="1"/>
+    <p id="osc2_freq" v="0.6311"/>
+    <p id="vcf_freq" v="0.7"/>
+    <p id="vcf_res" v="0.1"/>
+    <p id="vcf_mod" v="0.2"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="fenv_d" v="0.7"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.7"/>
+    <p id="lenv_d" v="0.75"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.75"/>
+  </Preset>
+</PolarisBank>

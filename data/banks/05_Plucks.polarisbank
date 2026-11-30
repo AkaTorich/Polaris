@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PolarisBank name="Plucks">
+  <Preset name="Pluck">
+    <p id="detune" v="0.5893"/>
+    <p id="vcf_freq" v="0.4"/>
+    <p id="vcf_res" v="0.4"/>
+    <p id="vcf_mod" v="0.55"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.45"/>
+    <p id="lenv_d" v="0.55"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.45"/>
+  </Preset>
+  <Preset name="Arp Pluck">
+    <p id="osc1_wave" v="1"/>
+    <p id="pulse_width" v="0.6"/>
+    <p id="vcf_freq" v="0.45"/>
+    <p id="vcf_res" v="0.55"/>
+    <p id="vcf_mod" v="0.5"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="fenv_d" v="0.42"/>
+    <p id="fenv_s" v="0"/>
+    <p id="lenv_s" v="0"/>
+  </Preset>
+  <Preset name="Glass Pluck">
+    <p id="xmod" v="1"/>
+    <p id="osc2_freq" v="0.5984"/>
+    <p id="vcf_freq" v="0.65"/>
+    <p id="vcf_res" v="0.2"/>
+    <p id="vcf_mod" v="0.3"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="fenv_d" v="0.5"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.5"/>
+    <p id="lenv_d" v="0.6"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.55"/>
+  </Preset>
+  <Preset name="Sync Pluck">
+    <p id="sync" v="1"/>
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="vcf_freq" v="0.5"/>
+    <p id="vcf_res" v="0.35"/>
+    <p id="vcf_mod" v="0.4"/>
+    <p id="vcf_osc1" v="0"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.45"/>
+    <p id="lenv_d" v="0.55"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.45"/>
+  </Preset>
+  <Preset name="Marimba">
+    <p id="osc1_wave" v="1"/>
+    <p id="osc2_freq" v="0.5984"/>
+    <p id="osc2_wave" v="1"/>
+    <p id="vcf_res" v="0.3"/>
+    <p id="vcf_mod" v="0.25"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="fenv_d" v="0.42"/>
+    <p id="fenv_s" v="0"/>
+    <p id="lenv_d" v="0.52"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.45"/>
+  </Preset>
+  <Preset name="Harp">
+    <p id="osc2_freq" v="0.4016"/>
+    <p id="vcf_freq" v="0.5"/>
+    <p id="vcf_res" v="0.2"/>
+    <p id="vcf_osc2" v="1"/>
+    <p id="fenv_d" v="0.6"/>
+    <p id="fenv_s" v="0"/>
+    <p id="fenv_r" v="0.6"/>
+    <p id="lenv_d" v="0.75"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.7"/>
+  </Preset>
+  <Preset name="Kalimba">
+    <p id="xmod" v="1"/>
+    <p id="osc2_freq" v="0.5164"/>
+    <p id="vcf_freq" v="0.5"/>
+    <p id="vcf_res" v="0.5"/>
+    <p id="vcf_mod" v="0.3"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="fenv_d" v="0.42"/>
+    <p id="fenv_s" v="0"/>
+    <p id="lenv_d" v="0.52"/>
+    <p id="lenv_s" v="0"/>
+    <p id="lenv_r" v="0.45"/>
+  </Preset>
+  <Preset name="Square Arp">
+    <p id="osc1_wave" v="1"/>
+    <p id="vcf_freq" v="0.5"/>
+    <p id="vcf_res" v="0.6"/>
+    <p id="vcf_mod" v="0.4"/>
+    <p id="vcf_osc2" v="0"/>
+    <p id="fenv_d" v="0.4"/>
+    <p id="fenv_s" v="0"/>
+    <p id="lenv_s" v="0"/>
+  </Preset>
+</PolarisBank>

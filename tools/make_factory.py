@@ -1,9 +1,10 @@
-# Polaris: writes the factory bank, data/banks/01_Factory.polarisbank: 128 programs, four pages of 32 (GROUP A ... D,
-# PROGRAM 1 ... 8 on the panel's programmer). Every program is set by hand, knob by knob, as one would set the
+# Polaris: writes the factory banks, data/banks/NN_<name>.polarisbank: 128 programs in nine banks, one a kind of
+# sound - Brass, Strings, Pads, Keys, Plucks, Leads, Bass, FX, Psytrance - each bank at most one page of the panel's
+# programmer (GROUP A ... D, PROGRAM 1 ... 8). Every program is set by hand, knob by knob, as one would set the
 # instrument's panel for that sound; nothing is made by a formula.
 #   python tools/make_factory.py          (from the project's folder)
 # The script checks every value against its range, that something is fed to the filter, that no two programs share
-# a name, and that there are 128.
+# a name, that there are 128 and that every one stands in exactly one bank.
 # PLAIN is the Init sound (src/plugin/param_list.h has the same figures); a program lists only what it changes.
 #
 # What the knobs mean (src/engine: calibration.h, obx_voice.cpp, control_board.cpp, cem3310.h):
@@ -66,8 +67,8 @@ def lenv(a, d, s, r):
     return dict(lenv_a=a, lenv_d=d, lenv_s=s, lenv_r=r)
 
 
-# A program: its name, its kind (in this list only, to keep the GROUPs apart: the bank file does not split its sounds
-# into kinds, so the PRESETS tab shows the bank whole), the parts it is made of and the knobs it changes
+# A program: its name, its kind (BANKS at the bottom makes the factory banks of the kinds), the parts it is made of and
+# the knobs it changes
 def p(name, kind, *parts, **knobs):
     changes = {}
     for part in parts:
@@ -411,6 +412,38 @@ def check(presets):
         raise SystemExit("the bank has %d presets, not 128" % len(presets))
 
 
+# The factory banks, one a kind of sound: a file, a name, the kinds of the list above it is made of, and the programs
+# of the mixed kinds (Sync & X-Mod, Unison, Strings & Pads II) that go to it by their sound
+BANKS = [
+    ("01_Brass", "Brass", ["Brass", "Brass II"], ["Sync Brass", "Unison Brass"]),
+    ("02_Strings", "Strings", ["Strings"], ["Analog Strings", "Wide Strings", "Arctic Choir"]),
+    ("03_Pads", "Pads", ["Pads"], ["Glacier", "Silk Pad", "Fifth Pad", "Dusk Pad", "Frozen Lake", "Cross Pad"]),
+    ("04_Keys", "Keys", ["Keys"], ["X-Mod Bell"]),
+    ("05_Plucks", "Plucks", ["Plucks"], []),
+    ("06_Leads", "Leads", ["Leads"], ["Sync Sweep", "Sync Lead", "Laser Sync", "Unison Saw", "Unison Square",
+                                      "Unison Sync", "Unison X-Mod", "Unison Glide", "Unison Pulse"]),
+    ("07_Bass", "Bass", ["Bass"], ["X-Mod Growl", "Unison Sub"]),
+    ("08_FX", "FX", ["Effects"], ["Ring Metal"]),
+    ("09_Psytrance", "Psytrance", ["Psy Bass", "Psy Leads", "Psy Atmospheres", "Psy FX"], []),
+]
+
+
 if __name__ == "__main__":
     check(PRESETS)
-    write_bank(os.path.join("data", "banks", "01_Factory.polarisbank"), "Factory", PRESETS)
+    by_name = {preset[0]: preset for preset in PRESETS}
+    placed = []
+    for stem, name, kinds, more in BANKS:
+        bank = [preset for kind in kinds for preset in PRESETS if preset[1] == kind]
+        for program in more:
+            if program not in by_name:
+                raise SystemExit("the bank %s names %s, which is not in the list" % (name, program))
+            bank.append(by_name[program])
+        # a bank is one page of the programmer at most: GROUP A ... D, PROGRAM 1 ... 8
+        if not 0 < len(bank) <= 32:
+            raise SystemExit("the bank %s has %d programs" % (name, len(bank)))
+        placed += [preset[0] for preset in bank]
+        write_bank(os.path.join("data", "banks", stem + ".polarisbank"), name, bank)
+    twice = sorted(set(n for n in placed if placed.count(n) > 1))
+    missing = sorted(set(by_name) - set(placed))
+    if twice or missing:
+        raise SystemExit("in two banks: %s; in none: %s" % (", ".join(twice) or "-", ", ".join(missing) or "-"))

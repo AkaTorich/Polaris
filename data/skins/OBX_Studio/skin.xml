@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<skin name="OBX Studio" width="1560" height="560">
+  <panel image="panel.png" />
+  <knob image="knob.png" frames="1" />
+  <button up="button_up.png" down="button_down.png" />
+  <lamp on="lamp_on.png" />
+  <led off="led_off.png" on="led_on.png" />
+  <slide positions="2" image="slide2.png" />
+  <slide positions="3" image="slide3.png" />
+  <lever image="lever.png" />
+  <display image="display.png" ground="#170504" ink="#ff3a24" />
+  <part id="display" x="1218" y="61" w="343" h="48" />
+  <part id="preset-" x="1434.0" y="61" w="34.0" h="26.0" />
+  <part id="preset+" x="1476.0" y="61" w="34.0" h="26.0" />
+  <part id="volume" x="113.0" y="166.0" w="44.0" h="44.0" sweep="300" />
+  <part id="auto" x="66.0" y="252.0" w="34.0" h="26.0" />
+  <part id="hold" x="113.0" y="252.0" w="34.0" h="26.0" />
+  <part id="chord" x="160.0" y="252.0" w="34.0" h="26.0" />
+  <part id="master_tune" x="113.0" y="344.0" w="44.0" h="44.0" sweep="300" />
+  <part id="portamento" x="272.0" y="166.0" w="44.0" h="44.0" sweep="300" />
+  <part id="unison" x="272.0" y="252.0" w="34.0" h="26.0" />
+  <part id="detune" x="272.0" y="344.0" w="44.0" h="44.0" sweep="300" />
+  <part id="detune_led" x="319.0" y="310.0" w="10.0" h="10.0" />
+  <part id="lfo_rate" x="392.0" y="174.0" w="44.0" h="44.0" sweep="300" />
+  <part id="lfo_wave_sine" x="392.0" y="246.0" w="34.0" h="26.0" />
+  <part id="lfo_wave_square" x="392.0" y="306.0" w="34.0" h="26.0" />
+  <part id="lfo_wave_sh" x="392.0" y="366.0" w="34.0" h="26.0" />
+  <part id="fm_depth" x="496.0" y="174.0" w="44.0" h="44.0" sweep="300" />
+  <part id="fm_osc1" x="496.0" y="246.0" w="34.0" h="26.0" />
+  <part id="fm_osc2" x="496.0" y="306.0" w="34.0" h="26.0" />
+  <part id="fm_filter" x="496.0" y="366.0" w="34.0" h="26.0" />
+  <part id="pwm_depth" x="600.0" y="174.0" w="44.0" h="44.0" sweep="300" />
+  <part id="pwm_osc1" x="600.0" y="246.0" w="34.0" h="26.0" />
+  <part id="pwm_osc2" x="600.0" y="306.0" w="34.0" h="26.0" />
+  <part id="osc1_freq" x="712.0" y="174.0" w="44.0" h="44.0" sweep="300" />
+  <part id="pulse_width" x="809.0" y="174.0" w="44.0" h="44.0" sweep="300" />
+  <part id="osc2_freq" x="906.0" y="174.0" w="44.0" h="44.0" sweep="300" />
+  <part id="osc1_wave_saw" x="690.0" y="250.0" w="34.0" h="26.0" />
+  <part id="osc1_wave_pulse" x="734.0" y="250.0" w="34.0" h="26.0" />
+  <part id="xmod" x="787.0" y="250.0" w="34.0" h="26.0" />
+  <part id="sync" x="831.0" y="250.0" w="34.0" h="26.0" />
+  <part id="osc2_wave_saw" x="884.0" y="250.0" w="34.0" h="26.0" />
+  <part id="osc2_wave_pulse" x="928.0" y="250.0" w="34.0" h="26.0" />
+  <part id="vcf_freq" x="1012.0" y="174.0" w="44.0" h="44.0" sweep="300" />
+  <part id="vcf_res" x="1103.0" y="174.0" w="44.0" h="44.0" sweep="300" />
+  <part id="vcf_mod" x="1194.0" y="174.0" w="44.0" h="44.0" sweep="300" />
+  <part id="vcf_osc1" x="990.0" y="250.0" w="34.0" h="26.0" />
+  <part id="vcf_osc2_half" x="1034.0" y="250.0" w="34.0" h="26.0" />
+  <part id="vcf_osc2_full" x="1078.0" y="250.0" w="34.0" h="26.0" />
+  <part id="vcf_noise_half" x="1126.0" y="250.0" w="34.0" h="26.0" />
+  <part id="vcf_noise_full" x="1170.0" y="250.0" w="34.0" h="26.0" />
+  <part id="vcf_kbd" x="1216.0" y="250.0" w="34.0" h="26.0" />
+  <part id="fenv_a" x="1290.0" y="164.0" w="44.0" h="44.0" sweep="300" />
+  <part id="lenv_a" x="1290.0" y="246.0" w="44.0" h="44.0" sweep="300" />
+  <part id="fenv_d" x="1360.0" y="164.0" w="44.0" h="44.0" sweep="300" />
+  <part id="lenv_d" x="1360.0" y="246.0" w="44.0" h="44.0" sweep="300" />
+  <part id="fenv_s" x="1430.0" y="164.0" w="44.0" h="44.0" sweep="300" />
+  <part id="lenv_s" x="1430.0" y="246.0" w="44.0" h="44.0" sweep="300" />
+  <part id="fenv_r" x="1500.0" y="164.0" w="44.0" h="44.0" sweep="300" />
+  <part id="lenv_r" x="1500.0" y="246.0" w="44.0" h="44.0" sweep="300" />
+  <part id="cassette_save" x="704.0" y="386.0" w="34.0" h="26.0" />
+  <part id="cassette_load" x="748.0" y="386.0" w="34.0" h="26.0" />
+  <part id="manual" x="818.0" y="386.0" w="34.0" h="26.0" />
+  <part id="group_a" x="890.0" y="386.0" w="34.0" h="26.0" />
+  <part id="group_b" x="934.0" y="386.0" w="34.0" h="26.0" />
+  <part id="group_c" x="978.0" y="386.0" w="34.0" h="26.0" />
+  <part id="group_d" x="1022.0" y="386.0" w="34.0" h="26.0" />
+  <part id="program_1" x="1088.0" y="386.0" w="34.0" h="26.0" />
+  <part id="program_2" x="1132.0" y="386.0" w="34.0" h="26.0" />
+  <part id="program_3" x="1176.0" y="386.0" w="34.0" h="26.0" />
+  <part id="program_4" x="1220.0" y="386.0" w="34.0" h="26.0" />
+  <part id="program_5" x="1264.0" y="386.0" w="34.0" h="26.0" />
+  <part id="program_6" x="1308.0" y="386.0" w="34.0" h="26.0" />
+  <part id="program_7" x="1352.0" y="386.0" w="34.0" h="26.0" />
+  <part id="program_8" x="1396.0" y="386.0" w="34.0" h="26.0" />
+  <part id="write" x="1478.0" y="386.0" w="34.0" h="26.0" />
+  <part id="bend_lever" x="70.0" y="512.0" w="34.0" h="68.0" />
+  <part id="mod_lever" x="136.0" y="512.0" w="34.0" h="68.0" />
+  <part id="bend_osc2" x="224.0" y="501" w="50.0" h="22.0" />
+  <part id="bend_range" x="294.0" y="501" w="50.0" h="22.0" />
+  <part id="transpose" x="380.0" y="501" w="88.0" h="22.0" />
+</skin>
