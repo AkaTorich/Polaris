@@ -7,8 +7,9 @@ Windows, macOS (also an Audio Unit) and Linux.
   others, as the parts of a real instrument are, and with its own pan.
 - One LFO (sine, square, sample and hold) on the oscillators' pitch, the filter and the pulse width; polyphonic
   portamento; UNISON on all the cards; HOLD and CHORD; AUTO tune; the pitch and modulation levers.
-- The PROGRAMMER: 32 programs a page (GROUP A ... D, PROGRAM 1 ... 8), WRITE; 128 factory programs.
+- The PROGRAMMER: 32 programs a page (GROUP A ... D, PROGRAM 1 ... 8), WRITE; 128 factory programs in nine banks,
+  one a kind of sound (Brass, Strings, Pads, Keys, Plucks, Leads, Bass, FX, Psytrance), built into the plugin.
 - The ARP tab with the Melody Atoms generators and a piano roll; the PRESETS tab.
-- A look made of pictures: Export Skin writes a template to draw a skin from.
+- A look made of pictures: the skin OBX_Studio comes with it; Export Skin writes a template to draw a skin from.
 
 Install: see INSTALL.txt in the package.
